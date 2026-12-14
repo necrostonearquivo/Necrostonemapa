@@ -28,6 +28,7 @@ EXCLUIR = {
 }
 # O token do Actions não pode criar/alterar workflows: o workflow de
 # sincronização é colado depois, pela interface web.
+"scripts/test_sync_arquivo.py",
 EXCLUIR_PREFIXOS = (".github/workflows/",)
 # Termos que nunca podem aparecer no repositório novo (campos internos).
 PROIBIDO = ("app.notion.com", "notion.so", "notionUrl", "notionPageId",
