@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquivo Necrostone — Pesquisar pessoas e jazigos nos cemitérios de Portugal</title>
+<meta name="description" content="Pesquisa mais de 8.500 registos de pessoas sepultadas e jazigos em cemitérios de Portugal, por nome, área, cemitério, rota e datas.">
+<link rel="canonical" href="https://necrostonearquivo.github.io/Necrostonemapa/arquivo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Necrostone">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="Arquivo Necrostone — Pesquisar pessoas e jazigos nos cemitérios de Portugal">
+<meta property="og:description" content="Pesquisa mais de 8.500 registos de pessoas sepultadas e jazigos em cemitérios de Portugal, por nome, área, cemitério, rota e datas.">
+<meta property="og:url" content="https://necrostonearquivo.github.io/Necrostonemapa/arquivo/">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<meta property="og:image" content="https://necrostonearquivo.github.io/Necrostonemapa/assets/og.jpg">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="topo">
+<a class="marca" href=".././">Necrostone<span>Arquivo cemiterial de Portugal</span></a>
+<nav aria-label="Navegação principal"><a href=".././">Início</a><a href="../arquivo/" aria-current="page">Arquivo</a><a href="../mapa/">Mapa</a><a href="../rotas-360/">Rotas 360°</a><a href="../cemiterios-360/">Cemitérios 360°</a><a href="../reconstituicoes/">Reconstituições</a></nav>
+</header>
+<main id="conteudo">
+<section class="hero"><p class="olho">Arquivo</p><h1>Pesquisar pessoas e jazigos</h1>
+<p class="lead">Mais de 8.500 registos de pessoas sepultadas e jazigos em cemitérios de Portugal, pesquisáveis por nome, área, cemitério, rota e datas.</p></section>
+
+<section class="pesquisa" aria-label="Pesquisa no arquivo">
+<form id="formPesquisa" autocomplete="off">
+<div class="campo campo-nome"><label for="nome">Nome</label><input id="nome" type="search" placeholder="Escreve um nome…" enterkeyhint="search"></div>
+<div class="campo"><label for="area">Área / profissão</label><select id="area"><option value="">Todas</option></select></div>
+<div class="campo"><label for="cem">Cemitério</label><select id="cem"><option value="">Todos</option></select></div>
+<div class="campo" id="campoRota"><label for="rota">Rota temática</label><select id="rota"><option value="">Todas</option></select></div>
+<div class="campo"><label for="n1">Nascimento de</label><input id="n1" type="number" inputmode="numeric" placeholder="1800"></div>
+<div class="campo"><label for="n2">até</label><input id="n2" type="number" inputmode="numeric" placeholder="1950"></div>
+<div class="campo"><label for="m1">Morte de</label><input id="m1" type="number" inputmode="numeric" placeholder="1850"></div>
+<div class="campo"><label for="m2">até</label><input id="m2" type="number" inputmode="numeric" placeholder="2026"></div>
+<div class="campo campo-acoes"><button class="botao destaque" type="submit">Pesquisar</button><button class="botao" type="button" id="limpar">Limpar</button></div>
+</form>
+<p id="status" class="status" role="status" aria-live="polite">Indica um nome ou um filtro para pesquisar.</p>
+<div id="results" class="resultados"></div>
+<nav class="paginacao" aria-label="Páginas de resultados" hidden id="paginacao">
+<button class="botao" id="prev" type="button">‹ Anterior</button>
+<span id="pageLabel"></span>
+<button class="botao" id="next" type="button">Seguinte ›</button>
+</nav>
+</section>
+
+<section class="texto"><h2>O que encontras em cada ficha</h2>
+<p>Conforme a documentação disponível, cada ficha reúne biografia, datas, fotografias, fontes e a localização da sepultura, com a rua e o número do jazigo. Quando existe uma ligação direta ao panorama, é possível abrir a visita em 360° a partir da ficha.</p>
+<p>O arquivo inclui figuras conhecidas e pessoas cujas histórias ajudam a compreender a vida de uma cidade, uma profissão ou uma época. Se detetares um erro, <a href="../contactos/">escreve-nos</a> indicando o nome e o cemitério.</p></section>
+</main>
+<footer>
+<p>© Necrostone — Arquivo Cemiterial de Portugal · Em expansão</p>
+<p><a href="../sobre/">Sobre</a> · <a href="../contactos/">Contactos</a> · <a href="../privacidade/">Privacidade</a> · <a href="../termos/">Termos</a> · <a href="https://www.instagram.com/necrostone.arquivo" rel="me">Instagram @necrostone.arquivo</a> · <a href="mailto:necrostone.info@gmail.com">necrostone.info@gmail.com</a></p>
+</footer>
+
+<div id="detailOverlay" class="ficha-fundo" hidden>
+<div class="ficha" role="dialog" aria-modal="true" aria-labelledby="detailName">
+<button id="detailClose" class="ficha-fechar" type="button" aria-label="Fechar ficha">✕</button>
+<div id="detailContent"><p>A carregar a ficha…</p></div>
+</div>
+</div>
+
+<script>
+"use strict";
+const API = "https://necrostone-pesquisa.rafaelmira915.workers.dev";
+const FOTOS = "../arquivo-prototipo/";
+const $ = id => document.getElementById(id);
+let pagina = 0, totalPaginas = 1, pedidoAtual = 0, temporizador = null;
+
+const lista = v => Array.isArray(v) ? v.filter(Boolean) : (v ? [v] : []);
+function fotoUrl(src) {
+  if (!src) return "";
+  if (/^https:\/\//.test(src)) return src;
+  return FOTOS + src.replace(/^\.?\//, "");
+}
+function temCriterio() {
+  return ["nome","area","cem","rota","n1","n2","m1","m2"].some(id => $(id).value.trim());
+}
+async function carregarFiltros() {
+  try {
+    const r = await fetch(API + "/api/filtros");
+    if (!r.ok) throw new Error("filtros");
+    const f = await r.json();
+    for (const [id, valores] of [["area", f.areas], ["cem", f.cemiterios], ["rota", f.rotas]]) {
+      for (const v of lista(valores)) {
+        const o = document.createElement("option"); o.value = v; o.textContent = v; $(id).append(o);
+      }
+    }
+    if (!lista(f.rotas).length) $("campoRota").hidden = true;
+  } catch {
+    $("status").textContent = "Não foi possível carregar os filtros. Tenta pesquisar pelo nome.";
+  }
+}
+async function pesquisar() {
+  const meuPedido = ++pedidoAtual;
+  if (!temCriterio()) {
+    $("results").replaceChildren(); $("paginacao").hidden = true;
+    $("status").textContent = "Indica um nome ou um filtro para pesquisar.";
+    return;
+  }
+  const p = new URLSearchParams();
+  if ($("nome").value.trim()) p.set("q", $("nome").value.trim());
+  if ($("area").value) p.set("area", $("area").value);
+  if ($("cem").value) p.set("cemiterio", $("cem").value);
+  if ($("rota").value) p.set("rota", $("rota").value);
+  for (const id of ["n1","n2","m1","m2"]) if ($(id).value) p.set(id, $(id).value);
+  p.set("pagina", pagina);
+  $("status").textContent = "A pesquisar…";
+  try {
+    const r = await fetch(API + "/api/pesquisar?" + p);
+    if (!r.ok) throw new Error("pesquisa");
+    const d = await r.json();
+    if (meuPedido !== pedidoAtual) return;
+    if (d.erro && !lista(d.resultados).length) {
+      $("results").replaceChildren(); $("paginacao").hidden = true;
+      $("status").textContent = d.erro; return;
+    }
+    mostrarResultados(d);
+  } catch {
+    if (meuPedido !== pedidoAtual) return;
+    $("status").textContent = "A pesquisa falhou. Verifica a ligação e tenta outra vez.";
+  }
+}
+function mostrarResultados(d) {
+  const resultados = lista(d.resultados);
+  totalPaginas = Math.max(1, Math.ceil((d.total || 0) / (d.porPagina || 24)));
+  $("status").textContent = d.total === 1 ? "1 registo encontrado." :
+    d.total + " registos encontrados.";
+  const caixa = $("results"); caixa.replaceChildren();
+  for (const reg of resultados) {
+    const card = document.createElement("article");
+    card.className = "resultado"; card.tabIndex = 0; card.setAttribute("role", "button");
+    card.setAttribute("aria-label", "Abrir ficha de " + reg.nome);
+    const abrir = () => abrirFicha(reg.id);
+    card.addEventListener("click", abrir);
+    card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } });
+    const pic = document.createElement("div"); pic.className = "resultado-foto"; pic.textContent = "◈";
+    if (reg.foto) {
+      const img = document.createElement("img");
+      img.src = fotoUrl(reg.foto); img.alt = "Retrato de " + reg.nome; img.loading = "lazy";
+      img.onerror = () => img.remove(); pic.replaceChildren(img);
+    }
+    const body = document.createElement("div"); body.className = "resultado-corpo";
+    const h = document.createElement("h3"); h.textContent = reg.nome; body.append(h);
+    for (const a of lista(reg.areas)) {
+      const t = document.createElement("span"); t.className = "etiqueta"; t.textContent = a; body.append(t);
+    }
+    const cem = document.createElement("p");
+    cem.textContent = lista(reg.cemiterios).join(" · ") || "Cemitério não indicado"; body.append(cem);
+    const datas = document.createElement("p");
+    datas.textContent = (reg.nascimento || "?") + " — " + (reg.morte || "?"); body.append(datas);
+    card.append(pic, body); caixa.append(card);
+  }
+  $("paginacao").hidden = totalPaginas <= 1;
+  $("pageLabel").textContent = (pagina + 1) + " / " + totalPaginas;
+  $("prev").disabled = pagina === 0;
+  $("next").disabled = pagina >= totalPaginas - 1;
+}
+function linhaDetalhe(rotulo, valor) {
+  if (!valor) return null;
+  const div = document.createElement("div"); div.className = "ficha-linha";
+  const b = document.createElement("strong"); b.textContent = rotulo;
+  const p = document.createElement("p"); p.textContent = valor;
+  div.append(b, p); return div;
+}
+async function abrirFicha(id) {
+  const overlay = $("detailOverlay"), alvo = $("detailContent");
+  overlay.hidden = false; document.body.style.overflow = "hidden";
+  alvo.replaceChildren(Object.assign(document.createElement("p"), {textContent: "A carregar a ficha…"}));
+  $("detailClose").focus();
+  try {
+    const r = await fetch(API + "/api/ficha/" + encodeURIComponent(id));
+    if (!r.ok) throw new Error("ficha");
+    const reg = await r.json();
+    alvo.replaceChildren();
+    const h = document.createElement("h2"); h.id = "detailName"; h.textContent = reg.nome; alvo.append(h);
+    const fotos = lista(reg.fotos).length ? lista(reg.fotos) : lista(reg.foto);
+    if (fotos.length) {
+      const galeria = document.createElement("div"); galeria.className = "ficha-galeria";
+      fotos.forEach((src, i) => {
+        const img = document.createElement("img");
+        img.src = fotoUrl(src); img.alt = "Fotografia " + (i + 1) + " de " + reg.nome;
+        img.loading = "lazy"; img.onerror = () => img.remove(); galeria.append(img);
+      });
+      alvo.append(galeria);
+    }
+    const detalhes = reg.detalhes || {};
+    const linhas = [
+      ["Área / profissão", lista(reg.areas).join(", ")],
+      ["Cemitério", lista(reg.cemiterios).join(", ")],
+      ["Nascimento", reg.nascimento], ["Morte", reg.morte],
+      ["Rotas temáticas", lista(reg.rotas).join(", ")],
+      ["Biografia", detalhes["Biografia"]],
+      ["Localização", detalhes["Localização"]],
+      ["N.º de jazigo", detalhes["N de jazigo"]]
+    ];
+    for (const [rotulo, valor] of linhas) {
+      const el = linhaDetalhe(rotulo, valor); if (el) alvo.append(el);
+    }
+    const visita = detalhes["Visita 360"];
+    if (visita) {
+      const div = document.createElement("div"); div.className = "ficha-linha";
+      if (/^https:\/\//.test(visita)) {
+        const a = document.createElement("a");
+        a.className = "botao destaque"; a.href = visita; a.target = "_blank";
+        a.rel = "noopener noreferrer"; a.textContent = "Ver em 360°"; div.append(a);
+      } else {
+        const el = linhaDetalhe("Visita 360°", visita); if (el) div.append(el);
+      }
+      alvo.append(div);
+    }
+    for (const [rotulo, valor] of Object.entries(detalhes)) {
+      if (["Biografia","Localização","N de jazigo","Visita 360"].includes(rotulo)) continue;
+      const el = linhaDetalhe(rotulo, valor); if (el) alvo.append(el);
+    }
+  } catch {
+    alvo.replaceChildren(Object.assign(document.createElement("p"),
+      {textContent: "Não foi possível abrir esta ficha. Tenta outra vez."}));
+  }
+}
+function fecharFicha() {
+  $("detailOverlay").hidden = true; document.body.style.overflow = "";
+}
+$("detailClose").addEventListener("click", fecharFicha);
+$("detailOverlay").addEventListener("click", e => { if (e.target === $("detailOverlay")) fecharFicha(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") fecharFicha(); });
+$("formPesquisa").addEventListener("submit", e => { e.preventDefault(); pagina = 0; pesquisar(); });
+for (const id of ["nome","area","cem","rota","n1","n2","m1","m2"]) {
+  $(id).addEventListener("input", () => {
+    pagina = 0; clearTimeout(temporizador);
+    temporizador = setTimeout(pesquisar, id === "nome" ? 450 : 150);
+  });
+}
+$("prev").addEventListener("click", () => { if (pagina > 0) { pagina--; pesquisar(); } });
+$("next").addEventListener("click", () => { if (pagina < totalPaginas - 1) { pagina++; pesquisar(); } });
+$("limpar").addEventListener("click", () => {
+  for (const id of ["nome","area","cem","rota","n1","n2","m1","m2"]) $(id).value = "";
+  pagina = 0; pesquisar(); $("nome").focus();
+});
+carregarFiltros();
+</script>
+</body>
+</html>

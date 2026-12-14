@@ -1,0 +1,110 @@
+{
+ "amarante": {
+  "name": "Amarante",
+  "district": "Porto",
+  "path": "./data/distrito-porto/amarante.json",
+  "count": 26
+ },
+ "baiao": {
+  "name": "Baião",
+  "district": "Porto",
+  "path": "./data/distrito-porto/baiao.json",
+  "count": 14
+ },
+ "felgueiras": {
+  "name": "Felgueiras",
+  "district": "Porto",
+  "path": "./data/distrito-porto/felgueiras.json",
+  "count": 20
+ },
+ "gondomar": {
+  "name": "Gondomar",
+  "district": "Porto",
+  "path": "./data/distrito-porto/gondomar.json",
+  "count": 7
+ },
+ "lousada": {
+  "name": "Lousada",
+  "district": "Porto",
+  "path": "./data/distrito-porto/lousada.json",
+  "count": 16
+ },
+ "maia": {
+  "name": "Maia",
+  "district": "Porto",
+  "path": "./data/distrito-porto/maia.json",
+  "count": 10
+ },
+ "marco-de-canaveses": {
+  "name": "Marco de Canaveses",
+  "district": "Porto",
+  "path": "./data/distrito-porto/marco-de-canaveses.json",
+  "count": 17
+ },
+ "matosinhos": {
+  "name": "Matosinhos",
+  "district": "Porto",
+  "path": "./data/distrito-porto/matosinhos.json",
+  "count": 10
+ },
+ "paredes": {
+  "name": "Paredes",
+  "district": "Porto",
+  "path": "./data/distrito-porto/paredes.json",
+  "count": 18
+ },
+ "pacos-de-ferreira": {
+  "name": "Paços de Ferreira",
+  "district": "Porto",
+  "path": "./data/distrito-porto/pacos-de-ferreira.json",
+  "count": 16
+ },
+ "penafiel": {
+  "name": "Penafiel",
+  "district": "Porto",
+  "path": "./data/distrito-porto/penafiel.json",
+  "count": 28
+ },
+ "porto": {
+  "name": "Porto",
+  "district": "Porto",
+  "path": "./data/distrito-porto/porto.json",
+  "count": 7
+ },
+ "povoa-de-varzim": {
+  "name": "Póvoa de Varzim",
+  "district": "Porto",
+  "path": "./data/distrito-porto/povoa-de-varzim.json",
+  "count": 12
+ },
+ "santo-tirso": {
+  "name": "Santo Tirso",
+  "district": "Porto",
+  "path": "./data/distrito-porto/santo-tirso.json",
+  "count": 14
+ },
+ "trofa": {
+  "name": "Trofa",
+  "district": "Porto",
+  "path": "./data/distrito-porto/trofa.json",
+  "count": 6
+ },
+ "valongo": {
+  "name": "Valongo",
+  "district": "Porto",
+  "path": "./data/distrito-porto/valongo.json",
+  "count": 5
+ },
+ "vila-nova-de-gaia": {
+  "name": "Vila Nova de Gaia",
+  "district": "Porto",
+  "path": "./data/distrito-porto/vila-nova-de-gaia.json",
+  "count": 24
+ },
+ "vila-do-conde": {
+  "name": "Vila do Conde",
+  "district": "Porto",
+  "path": "./data/distrito-porto/vila-do-conde.json",
+  "count": 25
+ }
+}

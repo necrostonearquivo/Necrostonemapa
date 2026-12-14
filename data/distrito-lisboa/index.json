@@ -1,0 +1,82 @@
+{
+ "alenquer": {
+  "name": "Alenquer",
+  "path": "./data/distrito-lisboa/alenquer.json",
+  "count": 11
+ },
+ "amadora": {
+  "name": "Amadora",
+  "path": "./data/distrito-lisboa/amadora.json",
+  "count": 6
+ },
+ "arruda-dos-vinhos": {
+  "name": "Arruda dos Vinhos",
+  "path": "./data/distrito-lisboa/arruda-dos-vinhos.json",
+  "count": 4
+ },
+ "azambuja": {
+  "name": "Azambuja",
+  "path": "./data/distrito-lisboa/azambuja.json",
+  "count": 7
+ },
+ "cadaval": {
+  "name": "Cadaval",
+  "path": "./data/distrito-lisboa/cadaval.json",
+  "count": 7
+ },
+ "cascais": {
+  "name": "Cascais",
+  "path": "./data/distrito-lisboa/cascais.json",
+  "count": 4
+ },
+ "loures": {
+  "name": "Loures",
+  "path": "./data/distrito-lisboa/loures.json",
+  "count": 10
+ },
+ "lourinha": {
+  "name": "Lourinhã",
+  "path": "./data/distrito-lisboa/lourinha.json",
+  "count": 9
+ },
+ "mafra": {
+  "name": "Mafra",
+  "path": "./data/distrito-lisboa/mafra.json",
+  "count": 11
+ },
+ "odivelas": {
+  "name": "Odivelas",
+  "path": "./data/distrito-lisboa/odivelas.json",
+  "count": 4
+ },
+ "oeiras": {
+  "name": "Oeiras",
+  "path": "./data/distrito-lisboa/oeiras.json",
+  "count": 5
+ },
+ "sintra": {
+  "name": "Sintra",
+  "path": "./data/distrito-lisboa/sintra.json",
+  "count": 15
+ },
+ "sobral-de-monte-agraco": {
+  "name": "Sobral de Monte Agraço",
+  "path": "./data/distrito-lisboa/sobral-de-monte-agraco.json",
+  "count": 3
+ },
+ "torres-vedras": {
+  "name": "Torres Vedras",
+  "path": "./data/distrito-lisboa/torres-vedras.json",
+  "count": 15
+ },
+ "vila-franca-de-xira": {
+  "name": "Vila Franca de Xira",
+  "path": "./data/distrito-lisboa/vila-franca-de-xira.json",
+  "count": 6
+ },
+ "lisboa": {
+  "name": "Lisboa",
+  "path": "./data/lisboa-notion.json",
+  "count": 24
+ }
+}

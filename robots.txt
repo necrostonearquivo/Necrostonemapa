@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://necrostonearquivo.github.io/Necrostonemapa/sitemap.xml
