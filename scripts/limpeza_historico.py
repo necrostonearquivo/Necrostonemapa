@@ -19,6 +19,7 @@ PERMITIDOS = {
     ".github/workflows/limpeza-historico.yml",
     "scripts/limpeza_historico.py",
     "README.md",
+    "scripts/test_sync_arquivo.py",
 }
 # Nunca copiar, mesmo que existam na origem:
 EXCLUIR = {
