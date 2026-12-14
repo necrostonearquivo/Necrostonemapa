@@ -1,0 +1,28 @@
+name: Limpeza do histórico — cópia limpa (uso único)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: limpeza-historico
+jobs:
+  limpar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Clonar o repositório atual (sem histórico)
+        run: |
+          git clone --depth 1 https://github.com/necrostonearquivo/Necrostonemapa.git "$RUNNER_TEMP/origem"
+      - name: Construir e verificar a cópia limpa
+        run: python scripts/limpeza_historico.py "$RUNNER_TEMP/origem"
+      - name: Commit único da cópia limpa
+        run: |
+          rm -rf scripts/__pycache__
+          git config user.name "Necrostone"
+          git config user.email "necrostonearquivo@users.noreply.github.com"
+          git add -A
+          git commit -m "Site Necrostone com base fechada"
+          git push origin HEAD:main
