@@ -20,6 +20,7 @@
 <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
 <header class="topo">
 <a class="marca" href=".././">Necrostone<span>Arquivo cemiterial de Portugal</span></a>
+<input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Abrir ou fechar menu"><label class="menu-botao" for="menu-toggle" aria-hidden="true">☰</label>
 <nav aria-label="Navegação principal"><a href=".././">Início</a><a href="../arquivo/" aria-current="page">Arquivo</a><a href="../mapa/">Mapa</a><a href="../rotas-360/">Rotas 360°</a><a href="../cemiterios-360/">Cemitérios 360°</a><a href="../reconstituicoes/">Reconstituições</a></nav>
 </header>
 <main id="conteudo">
@@ -234,8 +235,8 @@ for (const id of ["nome","area","cem","rota","n1","n2","m1","m2"]) {
     temporizador = setTimeout(pesquisar, id === "nome" ? 450 : 150);
   });
 }
-$("prev").addEventListener("click", () => { if (pagina > 0) { pagina--; pesquisar(); } });
-$("next").addEventListener("click", () => { if (pagina < totalPaginas - 1) { pagina++; pesquisar(); } });
+$("prev").addEventListener("click", async () => { if (pagina > 0) { pagina--; await pesquisar(); $("status").scrollIntoView(); } });
+$("next").addEventListener("click", async () => { if (pagina < totalPaginas - 1) { pagina++; await pesquisar(); $("status").scrollIntoView(); } });
 $("limpar").addEventListener("click", () => {
   for (const id of ["nome","area","cem","rota","n1","n2","m1","m2"]) $(id).value = "";
   pagina = 0; pesquisar(); $("nome").focus();
