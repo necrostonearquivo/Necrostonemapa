@@ -143,3 +143,13 @@ footer a{display:inline-block;padding:10px 4px}
   .inicial-rodape{padding:6px 14px 10px;font-size:12px}
   .inicial-rodape a{padding:6px 3px}
 }
+
+/* Inicial tecnológica */
+.inicial{background:#050807}
+.inicial-fundo{filter:contrast(1.15) saturate(.75) brightness(.62)}
+.inicial::after{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,255,190,.10),transparent 35%,transparent 65%,rgba(0,180,255,.10)),repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.025) 3px 4px);mix-blend-mode:screen}
+.inicial-centro{z-index:2}
+.inicial-logo{filter:drop-shadow(0 0 24px rgba(0,255,190,.35))}
+.inicial-numeros a{border:1px solid rgba(0,255,190,.45);background:rgba(0,20,16,.55);backdrop-filter:blur(6px)}
+.inicial .botao.destaque{background:#00e6b0;color:#02120d;border-color:#00e6b0}
+.inicial-botao{border-color:rgba(0,255,190,.6);color:#eafff8;background:rgba(0,20,16,.45)}
