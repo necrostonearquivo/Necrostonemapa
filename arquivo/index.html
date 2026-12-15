@@ -188,6 +188,7 @@ async function abrirFicha(id) {
       });
       alvo.append(galeria);
     }
+    const info = document.createElement("div"); info.className = "ficha-info"; alvo.append(info);
     const detalhes = reg.detalhes || {};
     const linhas = [
       ["Área / profissão", lista(reg.areas).join(", ")],
@@ -199,7 +200,7 @@ async function abrirFicha(id) {
       ["N.º de jazigo", detalhes["N de jazigo"]]
     ];
     for (const [rotulo, valor] of linhas) {
-      const el = linhaDetalhe(rotulo, valor); if (el) alvo.append(el);
+      const el = linhaDetalhe(rotulo, valor); if (el) info.append(el);
     }
     const visita = detalhes["Visita 360"];
     if (visita) {
@@ -211,11 +212,11 @@ async function abrirFicha(id) {
       } else {
         const el = linhaDetalhe("Visita 360°", visita); if (el) div.append(el);
       }
-      alvo.append(div);
+      info.append(div);
     }
     for (const [rotulo, valor] of Object.entries(detalhes)) {
       if (["Biografia","Localização","N de jazigo","Visita 360"].includes(rotulo)) continue;
-      const el = linhaDetalhe(rotulo, valor); if (el) alvo.append(el);
+      const el = linhaDetalhe(rotulo, valor); if (el) info.append(el);
     }
   } catch {
     alvo.replaceChildren(Object.assign(document.createElement("p"),
