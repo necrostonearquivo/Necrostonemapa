@@ -228,7 +228,7 @@ async function abrirFicha(id) {
       const div = document.createElement("div"); div.className = "ficha-linha";
       const a = document.createElement("a"); a.className = "botao destaque";
       a.href = planta.href + "?nome=" + encodeURIComponent(reg.nome);
-      a.textContent = "Ver planta GPS deste cemitério";
+      a.textContent = "Localização deste jazigo";
       div.append(a); info.append(div);
     }
     const visita = detalhes["Visita 360"];
