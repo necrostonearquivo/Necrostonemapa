@@ -8,7 +8,7 @@ input,button{font:inherit;font-family:system-ui;padding:11px 12px;border-radius:
 input{flex:1 1 220px}button{cursor:pointer}
 main{display:grid;grid-template-columns:330px 1fr;min-height:calc(100vh - 73px)}
 aside{padding:14px;overflow:auto;max-height:calc(100vh - 73px)}
-.item{width:100%;text-align:left;margin:6px 0;border-radius:14px;background:#121713}
+.item.sel{border-color:#e05244;background:#241a17;box-shadow:inset 3px 0 #e05244}.item{width:100%;text-align:left;margin:6px 0;border-radius:14px;background:#121713}
 .item small{display:block;color:#b9c2b8;margin-top:2px}
 #mapwrap{position:relative;overflow:hidden;background:radial-gradient(900px 600px at 50% 40%,#223028,#0a0d0b 75%);min-height:70vh}
 #stage{position:absolute;left:50%;top:50%;width:min(98%,calc((100vh - 130px)*1.44));aspect-ratio:1440/1000;transform:translate(-50%,-50%)}
@@ -33,7 +33,7 @@ const GEO={"a": -0.0526, "b": 3.8102, "c": -203.07, "d": 5.2213, "e": -0.0005, "
 const STATS={"total": 247, "sem_rua_numero": 68, "rua+numero": 64, "talhao_artistas": 24, "so_rua": 72, "so_numero": 19, "com_ponto": 158, "jazigos_distintos": 29, "rms_m": 13.4};
 let zoom=1,sel=-1,gps=null,watchId=null;
 const lista=document.getElementById('lista'),pins=document.getElementById('pins'),panel=document.getElementById('panel'),stage=document.getElementById('stage');
-function norm(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ')}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function rotulo(d){return [d.rua,d.jazigo?'Jazigo '+d.jazigo:'',(!d.rua&&d.localizacao)?d.localizacao:''].filter(Boolean).join(' · ')||'Sem rua/número confirmados'}
 function xyParaLatLng(x,y){const E=GEO.a*x+GEO.b*y+GEO.c,N=GEO.d*x+GEO.e*y+GEO.f;
@@ -52,7 +52,7 @@ function render(){
  DATA.forEach((d,i)=>{
   if(q&&!norm(d.nome+' '+d.rua+' '+d.jazigo+' '+d.localizacao).includes(q))return;
   n++;
-  const b=document.createElement('button');b.className='item';
+  const b=document.createElement('button');b.className='item'+(i===sel?' sel':'');if(i===sel)b.setAttribute('aria-current','true');
   b.innerHTML='<b>'+esc(d.nome)+'</b><small>'+esc(rotulo(d))+'</small>';
   b.onclick=()=>select(i);lista.appendChild(b);
   if(i===sel&&d.x!==null){
@@ -88,7 +88,7 @@ function select(i){sel=i;const d=DATA[i];
  panel.innerHTML='<h2>'+esc(d.nome)+'</h2><p id="gpsinfo" class="aviso"></p>'
   +(datas?'<p>'+esc(datas)+'</p>':'')+'<p><b>'+esc(rotulo(d))+'</b></p>'
   
-  +'<p class="aviso">Precisão: '+esc(d.precisao)+'. Aumenta o mapa: a bola fica do mesmo tamanho e o zoom vai direito a este registo.</p>';
+  +'<p class="aviso">Precisão: '+esc(d.precisao)+'. Aumenta o mapa: a bola fica do mesmo tamanho e o zoom vai direito a este registo.</p>'
  +'<div class="acoes"><a href="../../arquivo/?q='+encodeURIComponent(d.nome)+'">Abrir ficha no arquivo</a><a href="https://kuula.co/share/collection/7TTH4?logo=0&info=0&fs=1&vr=1&sd=1&initload=0&thumbs=1">Ver cemitério em 360°</a><a href="../../mapa/">Mapa de Portugal</a></div>';
  render();applyTransform();updateGpsInfo();
 }
@@ -139,5 +139,46 @@ document.getElementById('zin').onclick=()=>{zoom=Math.min(8,zoom*1.4);applyTrans
 document.getElementById('zout').onclick=()=>{zoom=Math.max(1,zoom/1.4);applyTransform();};
 document.getElementById('q').addEventListener('input',render);
 painelInicial();render();applyTransform();
-const pedido=new URLSearchParams(location.search).get('nome');const idx=pedido?DATA.findIndex(d=>norm(d.nome)===norm(pedido)):-1;const primeiro=DATA.findIndex(d=>d.rua&&d.jazigo);if(idx>=0)select(idx);else if(primeiro>=0)select(primeiro);
+
+function indicePedido(pedido){
+ const alvo=norm(pedido);if(!alvo)return -1;
+ const nomes=DATA.map(d=>norm(d.nome));
+ const escolher=candidatos=>{
+  if(!candidatos.length)return -1;
+  const comPonto=candidatos.filter(i=>DATA[i].x!==null&&DATA[i].y!==null);
+  return (comPonto.length?comPonto:candidatos)[0];
+ };
+ let candidatos=nomes.map((nome,i)=>nome===alvo?i:-1).filter(i=>i>=0);
+ if(candidatos.length)return escolher(candidatos);
+ const semTitulos=nome=>nome.split(' ').filter(t=>!['d','dom','dona','dr','dra','padre'].includes(t)).join(' ');
+ candidatos=nomes.map((nome,i)=>semTitulos(nome)===semTitulos(alvo)?i:-1).filter(i=>i>=0);
+ if(candidatos.length)return escolher(candidatos);
+ const tokens=alvo.split(' ');
+ candidatos=nomes.map((nome,i)=>{
+  const partes=new Set(nome.split(' '));
+  return tokens.every(t=>partes.has(t))||nome.split(' ').every(t=>tokens.includes(t))?i:-1;
+ }).filter(i=>i>=0);
+ return candidatos.length===1?candidatos[0]:-1;
+}
+function abrirPedido(pedido,predefinido){
+ const idx=indicePedido(pedido);
+ if(idx>=0){
+  document.getElementById('q').value=DATA[idx].nome;
+  select(idx);
+  const item=lista.querySelector('.item.sel');
+  if(item&&window.matchMedia('(min-width:901px)').matches){
+   const aside=item.closest('aside');
+   if(aside)aside.scrollTop=Math.max(0,item.offsetTop-aside.clientHeight/2);
+  }
+  return true;
+ }
+ if(pedido){
+  sel=-1;document.getElementById('q').value=pedido;
+  panel.innerHTML='<h2>Registo não encontrado nesta planta</h2><p>«'+esc(pedido)+'» não corresponde a nenhum registo aqui. Pesquisa outro nome, rua ou jazigo.</p>';
+  render();applyTransform();return false;
+ }
+ if(predefinido>=0)select(predefinido);
+ return false;
+}
+const pedido=new URLSearchParams(location.search).get('nome');abrirPedido(pedido,DATA.findIndex(d=>d.rua&&d.jazigo));
 </script></body></html>
