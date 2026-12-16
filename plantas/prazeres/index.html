@@ -15,7 +15,7 @@ aside{padding:14px;overflow:auto;max-height:calc(100vh - 73px)}
 #planta{width:100%;height:100%;object-fit:contain;border-radius:18px;box-shadow:0 24px 70px #000c,0 0 0 1px #ffffff22}
 .pin{position:absolute;width:48px;height:48px;min-height:0;padding:0;border:0;border-radius:50%;background:transparent;transform:translate(-50%,-50%);z-index:3}
 .pin .dot{position:absolute;left:50%;top:50%;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e05244,#a51f16 70%);border:1.5px solid #fff;box-shadow:0 1px 5px #000d;transform:translate(-50%,-50%)}
-.pin.faint{width:22px;height:22px;z-index:2}.pin.faint .num{display:none}.pin.faint .dot{width:9px;height:9px;background:#e05244aa;border-width:1px;box-shadow:none}.semloc{color:#ffd98a}
+.semloc{color:#ffd98a}
 .pin .num{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font:800 9px/1 system-ui;white-space:nowrap;z-index:1}
 #gpsacc{position:absolute;border-radius:50%;background:rgba(36,123,255,.16);border:1px solid rgba(36,123,255,.55);transform:translate(-50%,-50%);display:none;z-index:3;pointer-events:none}
 #gpsdot{position:absolute;width:18px;height:18px;border-radius:50%;background:#247bff;border:2px solid #fff;transform:translate(-50%,-50%);display:none;box-shadow:0 0 0 6px #247bff33;z-index:4}
@@ -60,12 +60,12 @@ function render(){
  });
  if(!n)lista.innerHTML='<p>Sem resultados.</p>';
  else{const c=document.createElement('p');c.className='aviso';c.textContent=n+' registo(s)';lista.prepend(c);}
- DATA.forEach((d,i)=>{if(d.x===null)return;const p=document.createElement('button');p.className='pin'+(i===sel?' sel':' faint');p.innerHTML='<span class="dot"></span><span class="num">'+esc(d.jazigo&&String(d.jazigo).length<=5?d.jazigo:'•')+'</span>';p.title=d.nome;p.setAttribute('aria-label',d.nome+', '+rotulo(d));p.style.left=d.x+'%';p.style.top=d.y+'%';p.onclick=()=>select(i);pins.appendChild(p);});
+ DATA.forEach((d,i)=>{if(d.x===null||i!==sel)return;const p=document.createElement('button');p.className='pin sel';p.innerHTML='<span class="dot"></span><span class="num">'+esc(d.jazigo&&String(d.jazigo).length<=5?d.jazigo:'•')+'</span>';p.title=d.nome;p.setAttribute('aria-label',d.nome+', '+rotulo(d));p.style.left=d.x+'%';p.style.top=d.y+'%';p.onclick=()=>select(i);pins.appendChild(p);});
  markerScale();
 }
 function markerScale(){
  pins.querySelectorAll('.pin').forEach(pin=>{
-  const selPin=pin.classList.contains('sel')||!pin.classList.contains('faint');
+  const selPin=true;
   const dot=pin.querySelector('.dot'),num=pin.querySelector('.num');
   const base=selPin?24:9;
   if(dot)dot.style.width=dot.style.height=(base/zoom)+'px';
@@ -89,13 +89,13 @@ function select(i){sel=i;const d=DATA[i];
  panel.innerHTML='<h2>'+esc(d.nome)+'</h2><p id="gpsinfo" class="aviso"></p>'
   +(datas?'<p>'+esc(datas)+'</p>':'')+'<p><b>'+esc(rotulo(d))+'</b></p>'
   
-  +(d.x===null?'<p class="aviso"><b>Sem localização confirmada na planta.</b> O mapa mostra os registos localizados; este ainda não tem rua/ponto confirmado na ficha.</p>':'')+'<p class="aviso">Precisão: '+esc(d.precisao)+'. Aumenta o mapa: a bola fica do mesmo tamanho e o zoom vai direito a este registo.</p>'
+  +(d.x===null?'<p class="aviso"><b>Sem localização confirmada na planta.</b> Este registo ainda não tem rua/ponto confirmado na ficha.</p>':'')+'<p class="aviso">Precisão: '+esc(d.precisao)+'. Aumenta o mapa: a bola fica do mesmo tamanho e o zoom vai direito a este registo.</p>'
  +'<div class="acoes"><a href="../../arquivo/?q='+encodeURIComponent(d.nome)+'">Abrir ficha no arquivo</a><a href="https://kuula.co/share/collection/7TTH4?logo=0&info=0&fs=1&vr=1&sd=1&initload=0&thumbs=1">Ver cemitério em 360°</a><a href="../../mapa/">Mapa de Portugal</a></div>';
  render();applyTransform();updateGpsInfo();
 }
 function painelInicial(){
  panel.innerHTML='<h2>'+STATS.total+' registos dos Prazeres</h2>'
- +'<p>Pesquisa ou escolhe na lista. Bola grande no registo selecionado; pontos pequenos nos outros localizados.</p>'
+ +'<p>Pesquisa ou escolhe na lista. Só aparece a bola da pessoa selecionada.</p>'
  +'<p class="aviso">'+STATS['rua+numero']+' com rua e número, '+STATS.so_rua+' só com rua, '
  +STATS.talhao_artistas+' no talhão dos Artistas, '+(STATS.total-STATS.com_ponto)+' sem ponto confirmado. '
  +'Rua/número vêm das fichas; a posição na planta é aproximada por rua, só para teste. '
