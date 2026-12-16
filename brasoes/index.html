@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Encontrar brasão</title>
+<title>Encontrar brasão — Necrostone</title>
 <style>
 *{box-sizing:border-box}body{font-family:Georgia,serif;background:#0b0b0b;color:#f2ead8;margin:0;min-height:100vh}
 main{max-width:980px;margin:auto;padding:18px}
@@ -9,6 +9,8 @@ main{max-width:980px;margin:auto;padding:18px}
 .titulo{position:relative;padding:18px 22px 20px;background:#151310;text-align:center}
 h1{margin:0;font-size:clamp(30px,5vw,52px);font-weight:500;letter-spacing:.02em}
 .sub{font-family:system-ui;color:#d8cdb4;margin:6px auto 0;max-width:680px}
+.instrucoes{font-family:system-ui;background:#151310;border:1px solid #3a3325;border-radius:16px;padding:14px 18px;margin:16px auto 0;max-width:680px;text-align:center}
+.instrucoes strong{color:#e8cf9a}.instrucoes ul{list-style:none;padding:0;margin:8px 0 0;color:#d8cdb4;line-height:1.55}
 .acoes{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;text-align:center;margin:16px auto}
 .acoes button{font:600 17px system-ui;padding:14px 22px;border:1px solid #c9a86a;border-radius:999px;background:#c9a86a;color:#111;cursor:pointer;min-height:52px}
 .acoes button+button{background:transparent;color:#f2ead8}
@@ -28,6 +30,7 @@ input[type=file]{display:none}
 @media(max-width:700px){.strip{height:clamp(430px,62vh,560px)}.grid{grid-template-columns:repeat(2,1fr)}.card img{height:200px}}
 </style>
 <main><section class=hero><div class=strip><img alt="Brasão Carvalho Prostes fotografado no Cemitério do Alto de São João" src="hero.jpg"></div><div class=titulo><h1>Encontrar brasão</h1><p class=sub>Fotografa um brasão no cemitério ou escolhe uma imagem. Mostramos os 4 mais parecidos da base Necrostone, sem afirmar identidade.</p></div></section>
+<section class=instrucoes aria-label="Como fotografar o brasão"><strong>Para um resultado com mais confiança:</strong><ul><li>📷 Fotografa de frente, bem direito</li><li>🛡️ Só o brasão, a encher a foto</li><li>🔍 Perto, com o brasão inteiro, sem cortar</li><li>☀️ Sem sombra nem reflexo por cima</li></ul></section>
 <div class=acoes><button id=btnCamera type=button>📷 Fotografar</button><button id=btnFicheiro type=button>🖼️ Escolher ficheiro</button></div>
 <input id=camera type=file accept="image/*" capture="environment" aria-label="Fotografar brasão">
 <input id=ficheiro type=file accept="image/*" aria-label="Escolher ficheiro de imagem">
