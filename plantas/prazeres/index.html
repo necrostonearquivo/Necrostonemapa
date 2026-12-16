@@ -11,10 +11,11 @@ aside{padding:14px;overflow:auto;max-height:calc(100vh - 73px)}
 .item.sel{border-color:#e05244;background:#241a17;box-shadow:inset 3px 0 #e05244}.item{width:100%;text-align:left;margin:6px 0;border-radius:14px;background:#121713}
 .item small{display:block;color:#b9c2b8;margin-top:2px}
 #mapwrap{position:relative;overflow:hidden;background:radial-gradient(900px 600px at 50% 40%,#223028,#0a0d0b 75%);min-height:70vh}
-#stage{position:absolute;left:50%;top:50%;width:min(98%,calc((100vh - 130px)*1.44));aspect-ratio:1440/1000;transform:translate(-50%,-50%)}
+#stage{position:absolute;left:50%;top:50%;width:min(98%,calc(64dvh*1.44));aspect-ratio:1440/1000;transform:translate(-50%,-50%)}
 #planta{width:100%;height:100%;object-fit:contain;border-radius:18px;box-shadow:0 24px 70px #000c,0 0 0 1px #ffffff22}
 .pin{position:absolute;width:48px;height:48px;min-height:0;padding:0;border:0;border-radius:50%;background:transparent;transform:translate(-50%,-50%);z-index:3}
 .pin .dot{position:absolute;left:50%;top:50%;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e05244,#a51f16 70%);border:1.5px solid #fff;box-shadow:0 1px 5px #000d;transform:translate(-50%,-50%)}
+.pin.faint{width:22px;height:22px;z-index:2}.pin.faint .num{display:none}.pin.faint .dot{width:9px;height:9px;background:#e05244aa;border-width:1px;box-shadow:none}.semloc{color:#ffd98a}
 .pin .num{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font:800 9px/1 system-ui;white-space:nowrap;z-index:1}
 #gpsacc{position:absolute;border-radius:50%;background:rgba(36,123,255,.16);border:1px solid rgba(36,123,255,.55);transform:translate(-50%,-50%);display:none;z-index:3;pointer-events:none}
 #gpsdot{position:absolute;width:18px;height:18px;border-radius:50%;background:#247bff;border:2px solid #fff;transform:translate(-50%,-50%);display:none;box-shadow:0 0 0 6px #247bff33;z-index:4}
@@ -24,7 +25,7 @@ aside{padding:14px;overflow:auto;max-height:calc(100vh - 73px)}
 .fluxo{display:flex;gap:8px;flex-wrap:wrap;width:100%}.fluxo a,.acoes a{color:#fff;background:#1c2a20;border:1px solid #3a4a3e;border-radius:999px;padding:9px 13px;text-decoration:none;font-family:system-ui}.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}</style></head><body>
 <header><h1>Necrostone · Prazeres <small>planta GPS</small></h1>
 <input id="q" type="search" placeholder="Pesquisar nome, rua ou jazigo" aria-label="Pesquisar">
-<button id="gpsBtn">📍 O meu GPS</button><button id="zin" aria-label="Aumentar">＋</button><button id="zout" aria-label="Diminuir">－</button><span id="status"></span><nav class="fluxo" aria-label="Continuar a visita"><a href="../../">Início</a><a href="../../arquivo/">Arquivo</a><a href="../../mapa/">Mapa de Portugal</a><a href="https://kuula.co/share/collection/7TTH4?logo=0&info=0&fs=1&vr=1&sd=1&initload=0&thumbs=1">Visita 360°</a><a href="../alto-de-sao-joao/">Planta do Alto de São João</a></nav></header>
+<select id="locfilter" aria-label="Filtrar por localização"><option value="">Todos</option><option value="com">Com localização na planta</option><option value="sem">Sem localização na planta</option></select><button id="gpsBtn">📍 O meu GPS</button><button id="zin" aria-label="Aumentar">＋</button><button id="zout" aria-label="Diminuir">－</button><span id="status"></span><nav class="fluxo" aria-label="Continuar a visita"><a href="../../">Início</a><a href="../../arquivo/">Arquivo</a><a href="../../mapa/">Mapa de Portugal</a><a href="https://kuula.co/share/collection/7TTH4?logo=0&info=0&fs=1&vr=1&sd=1&initload=0&thumbs=1">Visita 360°</a><a href="../alto-de-sao-joao/">Planta do Alto de São João</a></nav></header>
 <main><aside><div id="panel"></div><div id="lista"></div></aside>
 <section id="mapwrap"><div id="stage"><img id="planta" src="../assets/planta-prazeres.jpg" alt="Planta do Cemitério dos Prazeres, sem círculos das pessoas, só nomes das ruas e talhões"><div id="pins"></div><div id="gpsacc"></div><div id="gpsdot"></div></div></section></main>
 <script>
@@ -47,30 +48,30 @@ function dentro(x,y){let d=false;for(let i=0,j=CONTORNO.length-1;i<CONTORNO.leng
  if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))d=!d;}return d;}
 function rumo(deg){return ['norte','nordeste','este','sudeste','sul','sudoeste','oeste','noroeste'][Math.round(((deg%360)+360)%360/45)%8];}
 function render(){
- const q=norm(document.getElementById('q').value);
+ const q=norm(document.getElementById('q').value);const lf=document.getElementById('locfilter')?.value||'';
  lista.innerHTML='';pins.innerHTML='';let n=0;
  DATA.forEach((d,i)=>{
   if(q&&!norm(d.nome+' '+d.rua+' '+d.jazigo+' '+d.localizacao).includes(q))return;
+  if(lf==='com'&&d.x===null)return; if(lf==='sem'&&d.x!==null)return;
   n++;
   const b=document.createElement('button');b.className='item'+(i===sel?' sel':'');if(i===sel)b.setAttribute('aria-current','true');
-  b.innerHTML='<b>'+esc(d.nome)+'</b><small>'+esc(rotulo(d))+'</small>';
+  b.innerHTML='<b>'+esc(d.nome)+'</b><small>'+esc(rotulo(d))+(d.x===null?' · sem localização na planta':'')+'</small>';
   b.onclick=()=>select(i);lista.appendChild(b);
-  if(i===sel&&d.x!==null){
-   const p=document.createElement('button');p.className='pin';
-   p.innerHTML='<span class="dot"></span><span class="num">'+esc(d.jazigo&&d.jazigo.length<=5?d.jazigo:'•')+'</span>';
-   p.title=d.nome;p.setAttribute('aria-label',d.nome+', '+rotulo(d));
-   p.style.left=d.x+'%';p.style.top=d.y+'%';p.onclick=()=>select(i);pins.appendChild(p);
-  }
  });
  if(!n)lista.innerHTML='<p>Sem resultados.</p>';
  else{const c=document.createElement('p');c.className='aviso';c.textContent=n+' registo(s)';lista.prepend(c);}
+ DATA.forEach((d,i)=>{if(d.x===null)return;const p=document.createElement('button');p.className='pin'+(i===sel?' sel':' faint');p.innerHTML='<span class="dot"></span><span class="num">'+esc(d.jazigo&&String(d.jazigo).length<=5?d.jazigo:'•')+'</span>';p.title=d.nome;p.setAttribute('aria-label',d.nome+', '+rotulo(d));p.style.left=d.x+'%';p.style.top=d.y+'%';p.onclick=()=>select(i);pins.appendChild(p);});
  markerScale();
 }
-function markerScale(){ // bola pequena, tamanho fixo no ecrã em qualquer zoom
- const dot=pins.querySelector('.dot'),num=pins.querySelector('.num'),pin=pins.querySelector('.pin');
- if(dot){dot.style.width=dot.style.height=(24/zoom)+'px';}
- if(num){num.style.fontSize=(9/zoom)+'px';}
- if(pin){pin.style.width=pin.style.height=(48/zoom)+'px';}
+function markerScale(){
+ pins.querySelectorAll('.pin').forEach(pin=>{
+  const selPin=pin.classList.contains('sel')||!pin.classList.contains('faint');
+  const dot=pin.querySelector('.dot'),num=pin.querySelector('.num');
+  const base=selPin?24:9;
+  if(dot)dot.style.width=dot.style.height=(base/zoom)+'px';
+  if(num)num.style.fontSize=(9/zoom)+'px';
+  pin.style.width=pin.style.height=((selPin?48:22)/zoom)+'px';
+ });
  const gd=document.getElementById('gpsdot');
  gd.style.width=gd.style.height=(18/zoom)+'px';
 }
@@ -88,13 +89,13 @@ function select(i){sel=i;const d=DATA[i];
  panel.innerHTML='<h2>'+esc(d.nome)+'</h2><p id="gpsinfo" class="aviso"></p>'
   +(datas?'<p>'+esc(datas)+'</p>':'')+'<p><b>'+esc(rotulo(d))+'</b></p>'
   
-  +'<p class="aviso">Precisão: '+esc(d.precisao)+'. Aumenta o mapa: a bola fica do mesmo tamanho e o zoom vai direito a este registo.</p>'
+  +(d.x===null?'<p class="aviso"><b>Sem localização confirmada na planta.</b> O mapa mostra os registos localizados; este ainda não tem rua/ponto confirmado na ficha.</p>':'')+'<p class="aviso">Precisão: '+esc(d.precisao)+'. Aumenta o mapa: a bola fica do mesmo tamanho e o zoom vai direito a este registo.</p>'
  +'<div class="acoes"><a href="../../arquivo/?q='+encodeURIComponent(d.nome)+'">Abrir ficha no arquivo</a><a href="https://kuula.co/share/collection/7TTH4?logo=0&info=0&fs=1&vr=1&sd=1&initload=0&thumbs=1">Ver cemitério em 360°</a><a href="../../mapa/">Mapa de Portugal</a></div>';
  render();applyTransform();updateGpsInfo();
 }
 function painelInicial(){
  panel.innerHTML='<h2>'+STATS.total+' registos dos Prazeres</h2>'
- +'<p>Pesquisa ou escolhe na lista. Só aparece a bola do registo selecionado.</p>'
+ +'<p>Pesquisa ou escolhe na lista. Bola grande no registo selecionado; pontos pequenos nos outros localizados.</p>'
  +'<p class="aviso">'+STATS['rua+numero']+' com rua e número, '+STATS.so_rua+' só com rua, '
  +STATS.talhao_artistas+' no talhão dos Artistas, '+(STATS.total-STATS.com_ponto)+' sem ponto confirmado. '
  +'Rua/número vêm das fichas; a posição na planta é aproximada por rua, só para teste. '
@@ -137,7 +138,7 @@ document.getElementById('gpsBtn').onclick=()=>{
 };
 document.getElementById('zin').onclick=()=>{zoom=Math.min(8,zoom*1.4);applyTransform();};
 document.getElementById('zout').onclick=()=>{zoom=Math.max(1,zoom/1.4);applyTransform();};
-document.getElementById('q').addEventListener('input',render);
+document.getElementById('q').addEventListener('input',render);document.getElementById('locfilter').addEventListener('change',render);
 painelInicial();render();applyTransform();
 
 function indicePedido(pedido){
