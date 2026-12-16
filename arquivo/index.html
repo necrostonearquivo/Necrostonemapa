@@ -100,6 +100,17 @@ function fotoUrl(src) {
   if (/^https:\/\//.test(src)) return src;
   return FOTOS + src.replace(/^\.?\//, "");
 }
+const SEM_IMAGEM = "data:image/svg+xml," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">' +
+  '<rect width="640" height="420" fill="#000"/>' +
+  '<text x="320" y="210" fill="#ddd" font-family="sans-serif" font-size="24" text-anchor="middle" dominant-baseline="middle">Sem imagem disponível</text></svg>'
+);
+function imagemIndisponivel() {
+  const img = document.createElement("img");
+  img.alt = "Sem imagem disponível";
+  img.src = SEM_IMAGEM;
+  return img;
+}
 function temCriterio() {
   return ["nome","area","cem","rota","n1","n2","m1","m2"].some(id => $(id).value.trim());
 }
@@ -161,11 +172,15 @@ function mostrarResultados(d) {
     const abrir = () => abrirFicha(reg.id);
     card.addEventListener("click", abrir);
     card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } });
-    const pic = document.createElement("div"); pic.className = "resultado-foto"; pic.textContent = "◈";
+    const pic = document.createElement("div"); pic.className = "resultado-foto";
     if (reg.foto) {
       const img = document.createElement("img");
-      img.src = fotoUrl(reg.foto); img.alt = "Retrato de " + reg.nome; img.loading = "lazy";
-      img.onerror = () => img.remove(); pic.replaceChildren(img);
+      img.alt = "Retrato de " + reg.nome; img.loading = "lazy";
+      img.onerror = () => pic.replaceChildren(imagemIndisponivel());
+      img.src = fotoUrl(reg.foto);
+      pic.append(img);
+    } else {
+      pic.append(imagemIndisponivel());
     }
     const body = document.createElement("div"); body.className = "resultado-corpo";
     const h = document.createElement("h3"); h.textContent = reg.nome; body.append(h);
@@ -202,15 +217,20 @@ async function abrirFicha(id) {
     alvo.replaceChildren();
     const h = document.createElement("h2"); h.id = "detailName"; h.textContent = reg.nome; alvo.append(h);
     const fotos = lista(reg.fotos).length ? lista(reg.fotos) : lista(reg.foto);
-    if (fotos.length) {
-      const galeria = document.createElement("div"); galeria.className = "ficha-galeria";
-      fotos.forEach((src, i) => {
-        const img = document.createElement("img");
-        img.src = fotoUrl(src); img.alt = "Fotografia " + (i + 1) + " de " + reg.nome;
-        img.loading = "lazy"; img.onerror = () => img.remove(); galeria.append(img);
-      });
-      alvo.append(galeria);
-    }
+    const galeria = document.createElement("div"); galeria.className = "ficha-galeria";
+    if (!fotos.length) galeria.append(imagemIndisponivel());
+    fotos.forEach((src, i) => {
+      const img = document.createElement("img");
+      img.alt = "Fotografia " + (i + 1) + " de " + reg.nome;
+      img.loading = "lazy";
+      img.onerror = () => {
+        img.remove();
+        if (!galeria.childElementCount) galeria.append(imagemIndisponivel());
+      };
+      img.src = fotoUrl(src);
+      galeria.append(img);
+    });
+    alvo.append(galeria);
     const info = document.createElement("div"); info.className = "ficha-info"; alvo.append(info);
     const detalhes = reg.detalhes || {};
     const linhas = [
