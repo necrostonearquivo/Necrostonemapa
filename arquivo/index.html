@@ -72,6 +72,29 @@ const $ = id => document.getElementById(id);
 let pagina = 0, totalPaginas = 1, pedidoAtual = 0, temporizador = null;
 
 const lista = v => Array.isArray(v) ? v.filter(Boolean) : (v ? [v] : []);
+function normalizarTexto(v) {
+  return String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+}
+function plantaDaFicha(reg, detalhes) {
+  const plantas = [
+    {padrao: /\balto\s+(?:de\s+)?(?:sao|s)\s+joao\b/, href: "../plantas/alto-de-sao-joao/",
+      rotulo: "Ver na planta GPS do Alto de São João"},
+    {padrao: /\bprazeres\b/, href: "../plantas/prazeres/",
+      rotulo: "Ver na planta GPS dos Prazeres"}
+  ];
+  // O campo Cemitério manda; a Localização só entra se aquele não identificar
+  // nenhuma planta (ex.: «Cemitério Alto São João», «Alto de S. João»).
+  for (const texto of [lista(reg.cemiterios).join(" "), detalhes["Localização"] || ""]) {
+    const normalizado = normalizarTexto(texto);
+    const encontradas = plantas
+      .map(planta => ({planta, posicao: normalizado.search(planta.padrao)}))
+      .filter(item => item.posicao >= 0)
+      .sort((a, b) => a.posicao - b.posicao);
+    if (encontradas.length) return encontradas[0].planta;
+  }
+  return null;
+}
 function fotoUrl(src) {
   if (!src) return "";
   if (/^https:\/\//.test(src)) return src;
@@ -202,12 +225,11 @@ async function abrirFicha(id) {
     for (const [rotulo, valor] of linhas) {
       const el = linhaDetalhe(rotulo, valor); if (el) info.append(el);
     }
-    const cemTexto = lista(reg.cemiterios).join(" ");
-    const planta = /Alto de São João/i.test(cemTexto) ? ["../plantas/alto-de-sao-joao/", "Ver na planta GPS do Alto de São João"] : (/Prazeres/i.test(cemTexto) ? ["../plantas/prazeres/", "Ver na planta GPS dos Prazeres"] : null);
+    const planta = plantaDaFicha(reg, detalhes);
     if (planta) {
       const div = document.createElement("div"); div.className = "ficha-linha";
       const a = document.createElement("a"); a.className = "botao destaque";
-      a.href = planta[0] + "?nome=" + encodeURIComponent(reg.nome); a.textContent = planta[1];
+      a.href = planta.href + "?nome=" + encodeURIComponent(reg.nome); a.textContent = planta.rotulo;
       div.append(a); info.append(div);
     }
     const visita = detalhes["Visita 360"];
