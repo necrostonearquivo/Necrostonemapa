@@ -154,3 +154,8 @@ footer a{display:inline-block;padding:10px 4px}
 .ficha-info{overflow:hidden;display:grid;gap:.55rem}
 .ficha-linha{margin:0}
 @media(max-width:700px){#detailContent{grid-template-columns:42% 1fr;gap:.8rem}.ficha-galeria{max-height:62vh}}
+.ficha{max-height:94vh;overflow:auto}
+.ficha-info{overflow:visible}
+#detailContent{max-height:none}
+.ficha-galeria img{object-fit:contain;background:#000}
+@media(max-width:700px){.ficha-galeria img{max-height:46vh}}
