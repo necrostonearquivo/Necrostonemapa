@@ -202,6 +202,14 @@ async function abrirFicha(id) {
     for (const [rotulo, valor] of linhas) {
       const el = linhaDetalhe(rotulo, valor); if (el) info.append(el);
     }
+    const cemTexto = lista(reg.cemiterios).join(" ");
+    const planta = /Alto de São João/i.test(cemTexto) ? ["../plantas/alto-de-sao-joao/", "Ver na planta GPS do Alto de São João"] : (/Prazeres/i.test(cemTexto) ? ["../plantas/prazeres/", "Ver na planta GPS dos Prazeres"] : null);
+    if (planta) {
+      const div = document.createElement("div"); div.className = "ficha-linha";
+      const a = document.createElement("a"); a.className = "botao destaque";
+      a.href = planta[0] + "?nome=" + encodeURIComponent(reg.nome); a.textContent = planta[1];
+      div.append(a); info.append(div);
+    }
     const visita = detalhes["Visita 360"];
     if (visita) {
       const div = document.createElement("div"); div.className = "ficha-linha";
@@ -243,6 +251,8 @@ $("limpar").addEventListener("click", () => {
   pagina = 0; pesquisar(); $("nome").focus();
 });
 carregarFiltros();
+const qInicial = new URLSearchParams(location.search).get("q");
+if (qInicial) { $("nome").value = qInicial; pesquisar(); }
 </script>
 </body>
 </html>
