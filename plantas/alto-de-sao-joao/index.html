@@ -14,11 +14,11 @@ aside{padding:14px;overflow:auto;max-height:calc(100vh - 73px)}
 #stage{position:absolute;left:50%;top:50%;width:min(98%,calc(64dvh*1.884));aspect-ratio:3094/1642;transform:translate(-50%,-50%)}
 #planta{width:100%;height:100%;object-fit:contain;border-radius:18px;box-shadow:0 24px 70px #000c,0 0 0 1px #ffffff22}
 .pin{position:absolute;width:48px;height:48px;min-height:0;padding:0;border:0;border-radius:50%;background:transparent;transform:translate(-50%,-50%);z-index:3}
-.pin .dot{position:absolute;left:50%;top:50%;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e05244,#a51f16 70%);border:1.5px solid #fff;box-shadow:0 1px 5px #000d,0 0 0 2px rgba(183,55,42,.32);transform:translate(-50%,-50%)}
+.pin .dot{position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,#fff 0 1.6px,#d63a2c 2.2px,#a51f16 100%);border:1.5px solid #fff;box-shadow:0 1px 3px #000c;transform:translate(-50%,-50%)}
 .semloc{color:#ffd98a}
-.pin .num{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font:800 9px/1 system-ui;letter-spacing:-.02em;text-shadow:0 1px 2px #0009;white-space:nowrap;z-index:1}
-#gpsacc{position:absolute;border-radius:50%;background:rgba(36,123,255,.16);border:1px solid rgba(36,123,255,.55);transform:translate(-50%,-50%);display:none;z-index:3;pointer-events:none}
-#gpsdot{position:absolute;width:18px;height:18px;border-radius:50%;background:#247bff;border:2px solid #fff;transform:translate(-50%,-50%);display:none;box-shadow:0 0 0 6px #247bff33;z-index:4}
+.pin .num{display:none}
+#gpsacc{position:absolute;border-radius:50%;background:rgba(36,123,255,.05);border:1px dashed rgba(36,123,255,.35);transform:translate(-50%,-50%);display:none;z-index:3;pointer-events:none}
+#gpsdot{position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#fff 0 1.3px,#247bff 1.9px);border:1.5px solid #fff;transform:translate(-50%,-50%);display:none;box-shadow:0 1px 3px #000c,0 0 0 3px rgba(36,123,255,.18);z-index:4}
 #panel{background:linear-gradient(160deg,#18211a,#101511);border:1px solid #334338;padding:16px;border-radius:18px;margin-bottom:12px;line-height:1.45}
 #panel h2{margin:.2em 0;font-size:22px}.aviso{color:#ffd98a;font-size:13px}
 @media(max-width:900px){main{grid-template-columns:1fr}aside{max-height:none;order:2;overflow:visible}#mapwrap{min-height:56vh;order:1}header{gap:8px}h1{width:100%;font-size:18px}#stage{width:98%}}
@@ -69,13 +69,13 @@ function markerScale(){
  pins.querySelectorAll('.pin').forEach(pin=>{
   const selPin=true;
   const dot=pin.querySelector('.dot'),num=pin.querySelector('.num');
-  const base=selPin?24:9;
+  const base=selPin?12:9;
   if(dot)dot.style.width=dot.style.height=(base/zoom)+'px';
   if(num)num.style.fontSize=(9/zoom)+'px';
   pin.style.width=pin.style.height=((selPin?48:22)/zoom)+'px';
  });
  const gd=document.getElementById('gpsdot');
- gd.style.width=gd.style.height=(18/zoom)+'px';
+ gd.style.width=gd.style.height=(10/zoom)+'px';
 }
 function applyTransform(){
  const d=DATA[sel];let tx='-50%',ty='-50%';
