@@ -36,6 +36,7 @@ let zoom=1,sel=-1,gps=null,watchId=null;
 const lista=document.getElementById('lista'),pins=document.getElementById('pins'),panel=document.getElementById('panel'),stage=document.getElementById('stage');
 function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ')}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function destinoGps(d){return !!(d&&d.gpsExato===true&&d.x!==null&&d.y!==null)}
 function rotulo(d){return [d.rua,d.jazigo?'Jazigo '+d.jazigo:'',(!d.rua&&d.localizacao)?d.localizacao:''].filter(Boolean).join(' · ')||'Sem rua/número confirmados'}
 function xyParaLatLng(x,y){const E=GEO.a*x+GEO.b*y+GEO.c,N=GEO.d*x+GEO.e*y+GEO.f;
  return {lat:GEO.lat0+N/111000,lng:GEO.lon0+E/87000};}
@@ -55,12 +56,12 @@ function render(){
   if(lf==='com'&&d.x===null)return; if(lf==='sem'&&d.x!==null)return;
   n++;
   const b=document.createElement('button');b.className='item'+(i===sel?' sel':'');if(i===sel)b.setAttribute('aria-current','true');
-  b.innerHTML='<b>'+esc(d.nome)+'</b><small>'+esc(rotulo(d))+(d.x===null?' · sem localização na planta':'')+'</small>';
+  b.innerHTML='<b>'+esc(d.nome)+'</b><small>'+esc(rotulo(d))+(destinoGps(d)?' · GPS revisto':' · localização por rever')+'</small>';
   b.onclick=()=>select(i);lista.appendChild(b);
  });
  if(!n)lista.innerHTML='<p>Sem resultados.</p>';
  else{const c=document.createElement('p');c.className='aviso';c.textContent=n+' registo(s)';lista.prepend(c);}
- DATA.forEach((d,i)=>{if(d.x===null||i!==sel)return;const p=document.createElement('button');p.className='pin sel';p.innerHTML='<span class="dot"></span><span class="num">'+esc(d.jazigo&&String(d.jazigo).length<=5?d.jazigo:'•')+'</span>';p.title=d.nome;p.setAttribute('aria-label',d.nome+', '+rotulo(d));p.style.left=d.x+'%';p.style.top=d.y+'%';p.onclick=()=>select(i);pins.appendChild(p);});
+ DATA.forEach((d,i)=>{if(!destinoGps(d)||i!==sel)return;const p=document.createElement('button');p.className='pin sel';p.innerHTML='<span class="dot"></span><span class="num">'+esc(d.jazigo&&String(d.jazigo).length<=5?d.jazigo:'•')+'</span>';p.title=d.nome;p.setAttribute('aria-label',d.nome+', '+rotulo(d));p.style.left=d.x+'%';p.style.top=d.y+'%';p.onclick=()=>select(i);pins.appendChild(p);});
  markerScale();
 }
 function markerScale(){
@@ -78,7 +79,7 @@ function markerScale(){
 function applyTransform(){
  const d=DATA[sel];
  let tx='-50%',ty='-50%';
- if(d&&d.x!==null&&zoom>1){ // zoom direito ao jazigo selecionado
+ if(destinoGps(d)&&zoom>1){ // zoom direito ao jazigo selecionado
   tx='calc(-50% + '+((50-d.x)*zoom)+'% )';ty='calc(-50% + '+((50-d.y)*zoom)+'% )';
  }
  stage.style.transform='translate('+tx+','+ty+') scale('+zoom+')';
@@ -89,23 +90,20 @@ function select(i){sel=i;const d=DATA[i];
  panel.innerHTML='<h2>'+esc(d.nome)+'</h2><p id="gpsinfo" class="aviso"></p>'
   +(datas?'<p>'+esc(datas)+'</p>':'')+'<p><b>'+esc(rotulo(d))+'</b></p>'
   
-  +(d.x===null?'<p class="aviso"><b>Sem localização confirmada na planta.</b> Este registo ainda não tem rua/ponto confirmado na ficha.</p>':'')+'<p class="aviso">Precisão: '+esc(d.precisao)+'. Aumenta o mapa: a bola fica do mesmo tamanho e o zoom vai direito a este registo.</p>'
+  +(destinoGps(d)?'<p class="aviso">Localização exata revista. Precisão: '+esc(d.precisao)+'.</p>':'<p class="aviso"><b>Localização ainda por rever — GPS indisponível nesta ficha.</b> A rua/número acima vêm da ficha, mas a posição exata ainda não foi revista, por isso não há bola de destino nem distância GPS.</p>')
  +'<div class="acoes"><a href="../../arquivo/?q='+encodeURIComponent(d.nome)+'">Abrir ficha no arquivo</a>'+(d.visita360?'<a href="'+esc(d.visita360)+'" target="_blank" rel="noopener noreferrer">Ver jazigo em 360°</a>':'')+'</div>';
  render();applyTransform();updateGpsInfo();
 }
 function painelInicial(){
  panel.innerHTML='<h2>'+STATS.total+' registos dos Prazeres</h2>'
- +'<p>Pesquisa ou escolhe na lista. Só aparece a bola da pessoa selecionada.</p>'
- +'<p class="aviso">'+STATS['rua+numero']+' com rua e número, '+STATS.so_rua+' só com rua, '
- +STATS.talhao_artistas+' no talhão dos Artistas, '+(STATS.total-STATS.com_ponto)+' sem ponto confirmado. '
- +'Rua/número vêm das fichas; a posição na planta é aproximada por rua, só para teste. '
- +'Planta georreferenciada (resíduo médio ≈'+STATS.rms_m+' m), sem círculos das pessoas, só nomes das ruas.</p>';
+ +'<p>Pesquisa ou escolhe na lista. O GPS de destino só funciona em fichas com localização exata revista.</p>'
+ +'<p class="aviso">0 registos com localização exata revista; '+STATS.total+' ainda por rever, sem bola de destino nem distância GPS. Rua/número vêm das fichas. O ponto azul mostra onde estás. Planta georreferenciada (resíduo médio ≈'+STATS.rms_m+' m), só nomes das ruas e talhões.</p>';
 }
 function updateGpsInfo(){
  const el=document.getElementById('gpsinfo');if(!el)return;
  if(!gps){el.textContent='';return;}
  const d=DATA[sel];let txt=gps.dentro?'Estás dentro do cemitério.':'Estás fora do cemitério (ponto azul na planta).';
- if(d&&d.x!==null){
+ if(destinoGps(d)){
   const alvo=xyParaLatLng(d.x,d.y);
   const dLat=(alvo.lat-gps.lat)*111000,dLng=(alvo.lng-gps.lng)*87000;
   const dist=Math.round(Math.hypot(dLat,dLng));
@@ -146,7 +144,7 @@ function indicePedido(pedido){
  const nomes=DATA.map(d=>norm(d.nome));
  const escolher=candidatos=>{
   if(!candidatos.length)return -1;
-  const comPonto=candidatos.filter(i=>DATA[i].x!==null&&DATA[i].y!==null);
+  const comPonto=candidatos.filter(i=>destinoGps(DATA[i]));
   return (comPonto.length?comPonto:candidatos)[0];
  };
  let candidatos=nomes.map((nome,i)=>nome===alvo?i:-1).filter(i=>i>=0);
