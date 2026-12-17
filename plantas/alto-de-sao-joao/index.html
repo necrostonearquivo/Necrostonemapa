@@ -66,18 +66,32 @@ function dentro(x,y){let d=false;for(let i=0,j=CONTORNO.length-1;i<CONTORNO.leng
  const [xi,yi]=CONTORNO[i],[xj,yj]=CONTORNO[j];
  if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))d=!d;}return d;}
 function rumo(deg){return ['norte','nordeste','este','sudeste','sul','sudoeste','oeste','noroeste'][Math.round(((deg%360)+360)%360/45)%8];}
+function escalaEcra(){ // zoom interno da planta × pinch zoom do navegador
+ const vv=(window.visualViewport&&window.visualViewport.scale)||1;
+ return zoom*vv;
+}
 function markerScale(){
+ // Bolas com tamanho real fixo no ecrã (vermelha 12px, azul 10px),
+ // qualquer que seja o zoom interno ou o pinch: contra-escala o desenho.
+ const inv=1/escalaEcra();
  pins.querySelectorAll('.pin').forEach(pin=>{
-  const selPin=true;
-  const dot=pin.querySelector('.dot'),num=pin.querySelector('.num');
-  const base=selPin?12:9;
-  if(dot)dot.style.width=dot.style.height=(base/zoom)+'px';
-  if(num)num.style.fontSize=(9/zoom)+'px';
-  pin.style.width=pin.style.height=((selPin?48:22)/zoom)+'px';
+  const dot=pin.querySelector('.dot');
+  if(dot){dot.style.width=dot.style.height='12px';
+   dot.style.transform='translate(-50%,-50%) scale('+inv+')';}
+  pin.style.width=pin.style.height=(48/zoom)+'px';
  });
  const gd=document.getElementById('gpsdot');
- gd.style.width=gd.style.height=(10/zoom)+'px';
+ gd.style.width=gd.style.height='10px';
+ gd.style.transform='translate(-50%,-50%) scale('+inv+')';
 }
+if(window.visualViewport){
+ let vvPendente=false;
+ const aoMudarViewport=()=>{if(vvPendente)return;vvPendente=true;
+  requestAnimationFrame(()=>{vvPendente=false;markerScale();});};
+ visualViewport.addEventListener('resize',aoMudarViewport);
+ visualViewport.addEventListener('scroll',aoMudarViewport);
+}
+window.addEventListener('resize',()=>markerScale());
 function applyTransform(){
  const d=DATA[sel];let tx='-50%',ty='-50%';
  if(destinoGps(d)&&zoom>1){ // zoom direito ao jazigo selecionado
