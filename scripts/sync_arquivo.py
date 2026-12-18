@@ -62,10 +62,10 @@ def photo_items(properties):
     if value.get("type")=="files":
         for item in value.get("files",[]):
             url=(item.get("file") or item.get("external") or {}).get("url","")
-            if url.startswith("https://"): yield url
+            if url.startswith("https://"): yield url,item.get("name","") or url.split("?")[0].rsplit("/",1)[-1]
     elif value.get("type") in ("url","rich_text"):
         url=value.get("url") if value.get("type")=="url" else plain(value)
-        if url and url.startswith("https://"): yield url
+        if url and url.startswith("https://"): yield url,""
 
 images_dir=Path("arquivo-prototipo/fotos")
 new_images=0
@@ -141,6 +141,22 @@ def remove_orphan_photos(rows):
                 and path.name not in referenced:
             path.unlink();removed+=1
     return removed
+def download_image(url,dest_stem):
+    """Descarrega uma imagem para dest_stem+extensão; devolve o Path ou None."""
+    try:
+        request=urllib.request.Request(url,headers={"User-Agent":"NecrostoneArchiveSync/1.0"})
+        with urllib.request.urlopen(request,timeout=20) as response:
+            typ=response.headers.get("Content-Type","").split(";")[0].lower()
+            ext={"image/jpeg":".jpg","image/png":".png","image/webp":".webp","image/gif":".gif"}.get(typ)
+            if not ext:return None
+            content=response.read(3_000_001)
+            if len(content)>3_000_000:return None
+        dest=dest_stem.with_suffix(ext)
+        dest.write_bytes(strip_metadata(content,ext))
+        return dest
+    except (OSError,urllib.error.URLError,TimeoutError):
+        return None
+
 def store_photos(page,properties):
     global new_images
     images_dir.mkdir(parents=True,exist_ok=True)
@@ -149,7 +165,18 @@ def store_photos(page,properties):
     # Nome opaco: hash do ID interno, nunca o próprio ID.
     stem=hashlib.sha256(re.sub(r"[^a-f0-9]","",page["id"].lower()).encode()).hexdigest()[:32]
     result=[]
-    for i,url in enumerate(candidates):
+    for i,(url,name) in enumerate(candidates):
+        # Brasões de Sintra (SIN-*.jpg): a mesma imagem serve milhares de
+        # fichas. Ficheiro partilhado único, sem reutilizar o placeholder
+        # antigo da ficha nem contar para o limite de fotografias novas.
+        if re.fullmatch(r"SIN-\d+\.(jpg|jpeg|png)",name or "",re.I):
+            shared=images_dir/("brasao-"+name.lower())
+            if not shared.exists():
+                got=download_image(url,shared.with_suffix(""))
+                if got is None:continue
+                shared=got
+            result.append("fotos/"+shared.name)
+            continue
         base=stem if i==0 else stem+"-"+str(i+1)
         existing=None
         for ext in (".jpg",".png",".webp",".gif"):
