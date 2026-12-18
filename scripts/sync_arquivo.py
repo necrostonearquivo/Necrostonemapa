@@ -226,7 +226,8 @@ def project_page(page):
     name=plain(p.get("Nome"))
     if not name:return None
     photos=store_photos(page,p)
-    return {"nome":name,"areas":multi(p.get("Área ")),"cemiterios":multi(p.get("Cemitério ")),
+    return {"id":hashlib.sha256(re.sub(r"[^a-f0-9]","",page["id"].lower()).encode()).hexdigest()[:32],
+            "nome":name,"areas":multi(p.get("Área ")),"cemiterios":multi(p.get("Cemitério ")),
             "rotas":multi(p.get("Rota temática") or p.get("Rota temática ")),"nascimento":plain(p.get("Data de nascimento ")),
             "morte":plain(p.get("Data de morte")),"foto":photos[0] if photos else "",
             "fotos":photos,"detalhes":details(p)}
