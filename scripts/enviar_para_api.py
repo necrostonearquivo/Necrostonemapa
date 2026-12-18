@@ -14,8 +14,13 @@ API = os.environ["NECROSTONE_API_URL"].rstrip("/")
 SECRET = os.environ["NECROSTONE_SYNC_SECRET"]
 
 def registo_id(r):
+    # ID opaco da ficha vindo da exportação. Nunca derivar de fotografia
+    # partilhada (brasões SIN): milhares de fichas têm a mesma imagem e
+    # colidiam na chave primária, apagando-se umas às outras.
+    if r.get("id"):
+        return r["id"]
     foto = r.get("foto") or ""
-    if foto.startswith("fotos/"):
+    if foto.startswith("fotos/") and not foto.split("/")[-1].startswith("brasao-"):
         return foto.split("/")[-1].rsplit(".", 1)[0]
     base = "|".join([r.get("nome", ""), r.get("nascimento", ""), r.get("morte", "")])
     return hashlib.sha256(base.encode()).hexdigest()[:32]
