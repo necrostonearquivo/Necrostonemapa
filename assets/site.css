@@ -7,6 +7,7 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .marca{font:400 26px Georgia,serif;text-decoration:none;line-height:1.1}
 .marca span{display:block;font:11px system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#aaa;margin-top:4px}
 .topo nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-left:auto}
+@media (min-width:901px) and (max-width:1280px){.topo{padding:14px 20px;gap:10px 20px}.topo nav{gap:6px 12px}.topo nav a{font-size:14px}}
 .topo nav a{text-decoration:none;color:#ddd;font-size:15px}
 .topo nav a:hover,.topo nav a[aria-current]{text-decoration:underline}
 main{max-width:1060px;margin:0 auto;padding:28px 22px 56px}
