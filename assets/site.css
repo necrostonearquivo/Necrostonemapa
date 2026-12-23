@@ -7,9 +7,9 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .marca{font:400 26px Georgia,serif;text-decoration:none;line-height:1.1}
 .marca span{display:block;font:11px system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#aaa;margin-top:4px}
 .topo nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-left:auto}
-@media (min-width:901px) and (max-width:1280px){.topo{padding:14px 20px;gap:10px 20px}.topo nav{gap:6px 12px}.topo nav a{font-size:14px}}
 .topo nav a{text-decoration:none;color:#ddd;font-size:15px}
 .topo nav a:hover,.topo nav a[aria-current]{text-decoration:underline}
+@media (min-width:901px) and (max-width:1280px){.topo{padding:14px 20px;gap:10px 20px}.topo nav{gap:6px 12px}.topo nav a{font-size:14px}}
 main{max-width:1060px;margin:0 auto;padding:28px 22px 56px}
 .hero{padding:38px 0 10px}
 .olho{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#aaa;margin:0 0 12px}
@@ -163,4 +163,17 @@ footer a{display:inline-block;padding:10px 4px}
  #detailContent{grid-template-columns:1fr;gap:.9rem}
  .ficha-galeria{position:static}
  .ficha-galeria img{max-height:44dvh}
+}
+
+/* Centragem do topo e do rodapé (2026-12-23): marca, menu e contactos ao centro */
+.topo{flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.topo .marca{text-align:center}
+.topo nav{margin-left:0;justify-content:center;text-align:center}
+footer,.inicial-rodape{text-align:center}
+footer p,.inicial-rodape p{text-align:center}
+@media(max-width:900px){
+  /* Hambúrguer continua no canto superior direito, marca centrada */
+  .menu-botao{position:absolute;top:10px;right:14px;margin-left:0;z-index:6}
+  .topo nav{align-items:center}
+  .topo nav a{justify-content:center;text-align:center}
 }
