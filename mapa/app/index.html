@@ -284,15 +284,15 @@ function showMapPhoto(c){
 }
 map.on('move',positionMapPhoto);map.on('resize',positionMapPhoto);
 
-// Camada nacional: cemitérios com nome (2.791), pontos pesquisáveis.
+// Camada nacional: cemitérios marcados (confirmados + candidatos fortes por confirmar), pontos pesquisáveis.
 let nationalNamed=[],nationalPromise=null;
-function nationalItem(r){return {name:r.name,cemetery:true,national:true,municipality:r.municipality,district:r.district,photo:r.photo,osm:r.osm,visit360Url:visit360Links[norm(r.name)]||null,feature:{type:'Feature',properties:{},geometry:{type:'Point',coordinates:[r.lon,r.lat]}}}}
+function nationalItem(r){return {name:r.name,cemetery:true,national:true,municipality:r.municipality,district:r.district,photo:r.photo,osm:r.osm,confirmation:r.confirmation||'confirmado',visit360Url:visit360Links[norm(r.name)]||null,feature:{type:'Feature',properties:{},geometry:{type:'Point',coordinates:[r.lon,r.lat]}}}}
 async function loadNational(){
  if(nationalPromise)return nationalPromise;
  nationalPromise=json('../../data/cemiterios-nomeados.json').then(d=>{
   nationalNamed=(d.items||[]).map(nationalItem);
   const st=document.querySelector('#national-status');
-  if(st)st.textContent=nationalNamed.length.toLocaleString('pt-PT')+' cemitérios com nome marcados no mapa. Pesquisa por nome, concelho ou distrito.';
+  if(st){const pc=nationalNamed.filter(x=>x.confirmation==='por_confirmar').length;st.textContent=nationalNamed.length.toLocaleString('pt-PT')+' cemitérios marcados no mapa ('+(nationalNamed.length-pc).toLocaleString('pt-PT')+' confirmados, '+pc.toLocaleString('pt-PT')+' com nome por confirmar). Pesquisa por nome, concelho ou distrito.'}
   drawNational();renderNationalResults();return nationalNamed;
  }).catch(e=>{nationalPromise=null;const st=document.querySelector('#national-status');if(st)st.textContent='Não foi possível carregar os cemitérios com nome.';throw e});
  return nationalPromise;
@@ -308,6 +308,7 @@ function selectNational(x){
  if(x.photo?.url){const figure=document.createElement('figure');figure.className='record-photo';const img=document.createElement('img');img.src=x.photo.url;img.alt=x.name;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{figure.replaceChildren();figure.className='sem-foto';figure.textContent='Sem fotografia'};figure.append(img);box.append(figure);
   const credit=detailText(box,'Imagem: '+(x.photo.author||'Créditos na fonte')+(x.photo.license?' · '+x.photo.license:''));detailLink(credit,' · Fonte da imagem',x.photo.sourceUrl);}
  else{const sem=document.createElement('div');sem.className='sem-foto';sem.textContent='Sem fotografia';box.append(sem)}
+ if(x.confirmation==='por_confirmar')detailText(box,'Nome por confirmar — candidato forte, ainda sem fonte oficial.');
  detailText(box,'Concelho: '+x.municipality);
  detailText(box,'Distrito: '+x.district);
  if(x.visit360Url){const p=document.createElement('p');p.append('Visita 360°: ');detailLink(p,'Abrir visita 360°',x.visit360Url);box.append(p)}
@@ -321,8 +322,8 @@ function renderNationalResults(){
  if(q.length<2||document.body.classList.contains('other-mode'))return;
  const hits=nationalNamed.filter(x=>norm(x.name).includes(q)||norm(x.municipality).includes(q)||norm(x.district).includes(q));
  if(!hits.length)return;
- const h=document.createElement('p');h.textContent=hits.length.toLocaleString('pt-PT')+' cemitérios com nome'+(hits.length>50?' (primeiros 50)':'');host.append(h);
- for(const x of hits.slice(0,50))button('● '+x.name+' — '+x.municipality+', '+x.district,()=>selectNational(x),host);
+ const h=document.createElement('p');h.textContent=hits.length.toLocaleString('pt-PT')+' cemitérios'+(hits.length>50?' (primeiros 50)':'');host.append(h);
+ for(const x of hits.slice(0,50))button('● '+x.name+(x.confirmation==='por_confirmar'?' (por confirmar)':'')+' — '+x.municipality+', '+x.district,()=>selectNational(x),host);
 }
 function select(x){if(state.loading)return;if(!x.cemetery&&(state.path.length<3||x.azoresGroup||x.madeiraGroup)){go([...state.path,x]);return}if(popup)popup.remove();clearMapPhoto();fit(x.feature);if(x.fromNotion){const record={name:x.parish,municipality:x.municipality};showRecord(record,x);showMapPhoto(x);return}const box=$('#detail');box.replaceChildren();box.className='detail';const h=document.createElement('h2');h.textContent=x.name;box.append(h);if(x.photo?.url){const figure=document.createElement('figure');figure.className='record-photo';const img=document.createElement('img');img.src=x.photo.url;img.alt=x.name;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{figure.replaceChildren();figure.className='sem-foto';figure.textContent='Sem fotografia'};figure.append(img);box.append(figure)}else{const sem=document.createElement('div');sem.className='sem-foto';sem.textContent='Sem fotografia';box.append(sem)}if(x.municipality)detailText(box,'Concelho: '+x.municipality);if(state.path[0]?.name)detailText(box,'Distrito: '+state.path[0].name);for(const text of ['Descrição: '+(x.summary||'Não disponível'),'Área: '+(x.areaM2!=null?new Intl.NumberFormat('pt-PT').format(x.areaM2)+' m²':'Por confirmar'),'Ano de inauguração: '+(x.year??'Por confirmar'),'Visita 360°: '+(x.visit360Url?'Disponível':'Não tem visita identificada')]){const p=document.createElement('p');p.textContent=text;box.append(p)}if(!map.svgFallback)popup=new maplibregl.Popup().setLngLat(displayCoordinate(x.feature.geometry.coordinates)).setText(x.name).addTo(map)}
 
