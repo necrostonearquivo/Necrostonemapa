@@ -76,7 +76,7 @@
  },
  "lisboa": {
   "name": "Lisboa",
-  "path": "./data/lisboa-notion.json",
+  "path": "../../data/lisboa-notion.json",
   "count": 24
  }
 }
