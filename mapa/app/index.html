@@ -284,7 +284,7 @@ function showMapPhoto(c){
 }
 map.on('move',positionMapPhoto);map.on('resize',positionMapPhoto);
 
-// Camada nacional: cemitérios com nome (2.532), pontos pesquisáveis.
+// Camada nacional: cemitérios com nome (2.791), pontos pesquisáveis.
 let nationalNamed=[],nationalPromise=null;
 function nationalItem(r){return {name:r.name,cemetery:true,national:true,municipality:r.municipality,district:r.district,photo:r.photo,osm:r.osm,visit360Url:visit360Links[norm(r.name)]||null,feature:{type:'Feature',properties:{},geometry:{type:'Point',coordinates:[r.lon,r.lat]}}}}
 async function loadNational(){

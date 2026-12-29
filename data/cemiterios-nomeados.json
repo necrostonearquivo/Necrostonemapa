@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-29",
- "count": 2532,
+ "count": 2791,
  "withPhoto": 80,
  "source": "OpenStreetMap (cemeteries.json) · freguesia/concelho/distrito por CAOP 2025 (DGT) · nomes identificados com fonte (OSM atual, Wikidata, câmaras/juntas/paróquias) · fotografias dos snapshots Necrostone e assets do site",
  "note": "Só cemitérios com nome confirmado com fonte. Sem fotografia onde não há fotografia confirmada; imagem de satélite não conta como fotografia.",
@@ -192,6 +192,15 @@
    "municipality": "Anadia",
    "district": "Aveiro",
    "osm": "way/101210701",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de São Lourenço do Bairro",
+   "lat": 40.441269,
+   "lon": -8.5088087,
+   "municipality": "Anadia",
+   "district": "Aveiro",
+   "osm": "way/243306947",
    "photo": null
   },
   {
@@ -1761,6 +1770,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Pessegueiro do Vouga",
+   "lat": 40.7091607,
+   "lon": -8.3685354,
+   "municipality": "Sever do Vouga",
+   "district": "Aveiro",
+   "osm": "way/243493571",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Rocas do Vouga",
    "lat": 40.7590148,
    "lon": -8.3431649,
@@ -2220,6 +2238,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Macinhata do Vouga",
+   "lat": 40.6523106,
+   "lon": -8.4607762,
+   "municipality": "Águeda",
+   "district": "Aveiro",
+   "osm": "way/419311129",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Oronhe",
    "lat": 40.5773008,
    "lon": -8.4827839,
@@ -2445,6 +2472,24 @@
    "photo": null
   },
   {
+   "name": "Cemitério Municipal da Calheta",
+   "lat": 38.6042097,
+   "lon": -28.0251952,
+   "municipality": "Calheta de São Jorge",
+   "district": "Açores",
+   "osm": "way/310238019",
+   "photo": null
+  },
+  {
+   "name": "Cemitério do Topo",
+   "lat": 38.5444164,
+   "lon": -27.7673523,
+   "municipality": "Calheta de São Jorge",
+   "district": "Açores",
+   "osm": "way/240574111",
+   "photo": null
+  },
+  {
    "name": "Cemitério Municipal do Carmo",
    "lat": 38.5387325,
    "lon": -28.6300926,
@@ -2541,6 +2586,15 @@
    "municipality": "Horta",
    "district": "Açores",
    "osm": "way/310547684",
+   "photo": null
+  },
+  {
+   "name": "Cemitério Municipal de Lagoa (Açores)",
+   "lat": 37.7421897,
+   "lon": -25.5604534,
+   "municipality": "Lagoa",
+   "district": "Açores",
+   "osm": "way/159906783",
    "photo": null
   },
   {
@@ -2724,6 +2778,33 @@
    "photo": null
   },
   {
+   "name": "Cemitério da Fajã de Cima",
+   "lat": 37.7741568,
+   "lon": -25.6528167,
+   "municipality": "Ponta Delgada",
+   "district": "Açores",
+   "osm": "way/183826503",
+   "photo": null
+  },
+  {
+   "name": "Cemitério da Relva",
+   "lat": 37.7572398,
+   "lon": -25.7220339,
+   "municipality": "Ponta Delgada",
+   "district": "Açores",
+   "osm": "way/93058292",
+   "photo": null
+  },
+  {
+   "name": "Cemitério das Capelas",
+   "lat": 37.8307858,
+   "lon": -25.694812,
+   "municipality": "Ponta Delgada",
+   "district": "Açores",
+   "osm": "way/733788404",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Arrifes",
    "lat": 37.7642505,
    "lon": -25.7060764,
@@ -2766,6 +2847,15 @@
    "municipality": "Povoação",
    "district": "Açores",
    "osm": "way/125375570",
+   "photo": null
+  },
+  {
+   "name": "Cemitério do Faial da Terra",
+   "lat": 37.7419098,
+   "lon": -25.1965338,
+   "municipality": "Povoação",
+   "district": "Açores",
+   "osm": "way/382529292",
    "photo": null
   },
   {
@@ -2850,12 +2940,30 @@
    "photo": null
   },
   {
+   "name": "Cemitério da Freguesia da Ribeira Seca",
+   "lat": 37.8118111,
+   "lon": -25.53692,
+   "municipality": "Ribeira Grande",
+   "district": "Açores",
+   "osm": "way/670751282",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Fenais da Ajuda",
    "lat": 37.8557021,
    "lon": -25.3247114,
    "municipality": "Ribeira Grande",
    "district": "Açores",
    "osm": "way/1164164428",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Nossa Senhora da Estrela",
+   "lat": 37.825563,
+   "lon": -25.5084314,
+   "municipality": "Ribeira Grande",
+   "district": "Açores",
+   "osm": "way/169003739",
    "photo": null
   },
   {
@@ -2877,12 +2985,30 @@
    "photo": null
   },
   {
+   "name": "Cemitério Municipal da Esperança",
+   "lat": 39.4595985,
+   "lon": -31.1294296,
+   "municipality": "Santa Cruz das Flores",
+   "district": "Açores",
+   "osm": "way/276554770",
+   "photo": null
+  },
+  {
    "name": "Cemitério Municipal de São Roque",
    "lat": 38.5111376,
    "lon": -28.3012309,
    "municipality": "São Roque do Pico",
    "district": "Açores",
    "osm": "way/320124760",
+   "photo": null
+  },
+  {
+   "name": "Cemitério da Freguesia de Santo António",
+   "lat": 38.5363427,
+   "lon": -28.3410955,
+   "municipality": "São Roque do Pico",
+   "district": "Açores",
+   "osm": "way/366108043",
    "photo": null
   },
   {
@@ -2895,12 +3021,39 @@
    "photo": null
   },
   {
+   "name": "Cemitério da Freguesia de Manadas",
+   "lat": 38.6322284,
+   "lon": -28.1003782,
+   "municipality": "Velas",
+   "district": "Açores",
+   "osm": "way/280977229",
+   "photo": null
+  },
+  {
+   "name": "Cemitério da Urzelina",
+   "lat": 38.6505535,
+   "lon": -28.1425707,
+   "municipality": "Velas",
+   "district": "Açores",
+   "osm": "way/721267269",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Velas",
    "lat": 38.6789906,
    "lon": -28.2085886,
    "municipality": "Velas",
    "district": "Açores",
    "osm": "way/961736089",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Ponta Garça",
+   "lat": 37.7181554,
+   "lon": -25.3701393,
+   "municipality": "Vila Franca do Campo",
+   "district": "Açores",
+   "osm": "way/182509094",
    "photo": null
   },
   {
@@ -2940,12 +3093,48 @@
    "photo": null
   },
   {
+   "name": "Cemitério Municipal de Aljustrel",
+   "lat": 37.8856969,
+   "lon": -8.1633079,
+   "municipality": "Aljustrel",
+   "district": "Beja",
+   "osm": "way/113623671",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Messejana",
    "lat": 37.8295354,
    "lon": -8.2392843,
    "municipality": "Aljustrel",
    "district": "Beja",
    "osm": "way/152680735",
+   "photo": null
+  },
+  {
+   "name": "Cemitério Municipal de Almodôvar",
+   "lat": 37.5065921,
+   "lon": -8.0535852,
+   "municipality": "Almodôvar",
+   "district": "Beja",
+   "osm": "way/186412066",
+   "photo": null
+  },
+  {
+   "name": "Cemitério da Freguesia da Aldeia dos Fernandes",
+   "lat": 37.5658475,
+   "lon": -8.1631971,
+   "municipality": "Almodôvar",
+   "district": "Beja",
+   "osm": "way/114733267",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Santa Cruz",
+   "lat": 37.4382796,
+   "lon": -7.9213754,
+   "municipality": "Almodôvar",
+   "district": "Beja",
+   "osm": "way/992922777",
    "photo": null
   },
   {
@@ -2994,6 +3183,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério Municipal de Castro Verde",
+   "lat": 37.6931103,
+   "lon": -8.0821587,
+   "municipality": "Castro Verde",
+   "district": "Beja",
+   "osm": "way/113564285",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Casével",
    "lat": 37.7521131,
    "lon": -8.1827029,
@@ -3009,6 +3207,15 @@
    "municipality": "Cuba",
    "district": "Beja",
    "osm": "way/115028101",
+   "photo": null
+  },
+  {
+   "name": "Cemitério da Freguesia de Odivelas",
+   "lat": 38.1640359,
+   "lon": -8.1455873,
+   "municipality": "Ferreira do Alentejo",
+   "district": "Beja",
+   "osm": "way/116354983",
    "photo": null
   },
   {
@@ -3030,6 +3237,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Figueira dos Cavaleiros",
+   "lat": 38.0918252,
+   "lon": -8.2057155,
+   "municipality": "Ferreira do Alentejo",
+   "district": "Beja",
+   "osm": "way/189852674",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Peroguarda",
    "lat": 38.0915348,
    "lon": -8.0516096,
@@ -3039,12 +3255,30 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Santa Margarida do Sado",
+   "lat": 38.1097231,
+   "lon": -8.3573946,
+   "municipality": "Ferreira do Alentejo",
+   "district": "Beja",
+   "osm": "way/212074928",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Moura",
    "lat": 38.1366347,
    "lon": -7.450899,
    "municipality": "Moura",
    "district": "Beja",
    "osm": "way/211721727",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Póvoa de São Miguel",
+   "lat": 38.2269742,
+   "lon": -7.3239764,
+   "municipality": "Moura",
+   "district": "Beja",
+   "osm": "way/374938253",
    "photo": null
   },
   {
@@ -3255,6 +3489,33 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Pedrógão",
+   "lat": 38.113876,
+   "lon": -7.6448192,
+   "municipality": "Vidigueira",
+   "district": "Beja",
+   "osm": "way/317770232",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Selmes",
+   "lat": 38.1406012,
+   "lon": -7.7566601,
+   "municipality": "Vidigueira",
+   "district": "Beja",
+   "osm": "way/547364377",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Vila de Frades",
+   "lat": 38.2132049,
+   "lon": -7.8325129,
+   "municipality": "Vidigueira",
+   "district": "Beja",
+   "osm": "way/488038537",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Barreiros",
    "lat": 41.6180368,
    "lon": -8.3967117,
@@ -3462,6 +3723,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Aborim",
+   "lat": 41.6136708,
+   "lon": -8.6431482,
+   "municipality": "Barcelos",
+   "district": "Braga",
+   "osm": "way/185199655",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Adães",
    "lat": 41.5247632,
    "lon": -8.5622201,
@@ -3477,6 +3747,15 @@
    "municipality": "Barcelos",
    "district": "Braga",
    "osm": "way/185199662",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Airó",
+   "lat": 41.5156628,
+   "lon": -8.5582701,
+   "municipality": "Barcelos",
+   "district": "Braga",
+   "osm": "way/185558941",
    "photo": null
   },
   {
@@ -3558,6 +3837,15 @@
    "municipality": "Barcelos",
    "district": "Braga",
    "osm": "way/943196807",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Cossourado",
+   "lat": 41.6299221,
+   "lon": -8.6263551,
+   "municipality": "Barcelos",
+   "district": "Braga",
+   "osm": "way/185199661",
    "photo": null
   },
   {
@@ -3651,6 +3939,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Negreiros",
+   "lat": 41.4287523,
+   "lon": -8.6181316,
+   "municipality": "Barcelos",
+   "district": "Braga",
+   "osm": "way/442559979",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Oliveira",
    "lat": 41.5832591,
    "lon": -8.5478646,
@@ -3696,6 +3993,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Silva",
+   "lat": 41.5727626,
+   "lon": -8.6305527,
+   "municipality": "Barcelos",
+   "district": "Braga",
+   "osm": "way/252113302",
+   "photo": null
+  },
+  {
    "name": "Cemitério de São Martinho de Alvito",
    "lat": 41.5922559,
    "lon": -8.6028961,
@@ -3711,6 +4017,15 @@
    "municipality": "Barcelos",
    "district": "Braga",
    "osm": "way/163470659",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Vila Frescainha (São Pedro)",
+   "lat": 41.5254525,
+   "lon": -8.6353579,
+   "municipality": "Barcelos",
+   "district": "Braga",
+   "osm": "way/185322963",
    "photo": null
   },
   {
@@ -3855,6 +4170,15 @@
    "municipality": "Braga",
    "district": "Braga",
    "osm": "way/106529699",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Gualtar",
+   "lat": 41.571161,
+   "lon": -8.3888233,
+   "municipality": "Braga",
+   "district": "Braga",
+   "osm": "way/105463845",
    "photo": null
   },
   {
@@ -4017,6 +4341,15 @@
    "municipality": "Braga",
    "district": "Braga",
    "osm": "way/794763055",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Sequeira",
+   "lat": 41.5274443,
+   "lon": -8.4709436,
+   "municipality": "Braga",
+   "district": "Braga",
+   "osm": "way/166663445",
    "photo": null
   },
   {
@@ -4533,6 +4866,24 @@
    "photo": null
   },
   {
+   "name": "Cemitério de São Gens",
+   "lat": 41.4498659,
+   "lon": -8.1340724,
+   "municipality": "Fafe",
+   "district": "Braga",
+   "osm": "way/987417566",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Travassós",
+   "lat": 41.4963803,
+   "lon": -8.194427,
+   "municipality": "Fafe",
+   "district": "Braga",
+   "osm": "way/186658394",
+   "photo": null
+  },
+  {
    "name": "Antigo Cemitério de Briteiros (São Salvador)",
    "lat": 41.5213256,
    "lon": -8.3229992,
@@ -4620,6 +4971,15 @@
    "municipality": "Guimarães",
    "district": "Braga",
    "osm": "way/315280635",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Fermentões",
+   "lat": 41.4553986,
+   "lon": -8.3172642,
+   "municipality": "Guimarães",
+   "district": "Braga",
+   "osm": "way/923568510",
    "photo": null
   },
   {
@@ -4722,6 +5082,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Ponte",
+   "lat": 41.467929,
+   "lon": -8.3416242,
+   "municipality": "Guimarães",
+   "district": "Braga",
+   "osm": "way/566120338",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Prazins (Santo Tirso)",
    "lat": 41.4895974,
    "lon": -8.3055489,
@@ -4746,6 +5115,24 @@
    "municipality": "Guimarães",
    "district": "Braga",
    "osm": "way/133665280",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Sande (São Clemente)",
+   "lat": 41.4829888,
+   "lon": -8.370118,
+   "municipality": "Guimarães",
+   "district": "Braga",
+   "osm": "way/170174704",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Selho (São Cristóvão)",
+   "lat": 41.4188259,
+   "lon": -8.3514414,
+   "municipality": "Guimarães",
+   "district": "Braga",
+   "osm": "way/337082430",
    "photo": null
   },
   {
@@ -5262,6 +5649,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Cabeçudos",
+   "lat": 41.3767047,
+   "lon": -8.5046172,
+   "municipality": "Vila Nova de Famalicão",
+   "district": "Braga",
+   "osm": "way/185558910",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Calendário",
    "lat": 41.4009309,
    "lon": -8.5258215,
@@ -5379,6 +5775,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Oliveira (Santa Maria)",
+   "lat": 41.4045507,
+   "lon": -8.4052076,
+   "municipality": "Vila Nova de Famalicão",
+   "district": "Braga",
+   "osm": "way/132516448",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Oliveira São Mateus",
    "lat": 41.3972925,
    "lon": -8.4115355,
@@ -5403,6 +5808,15 @@
    "municipality": "Vila Nova de Famalicão",
    "district": "Braga",
    "osm": "way/185558893",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Riba de Ave",
+   "lat": 41.394867,
+   "lon": -8.3857686,
+   "municipality": "Vila Nova de Famalicão",
+   "district": "Braga",
+   "osm": "way/185558937",
    "photo": null
   },
   {
@@ -5577,6 +5991,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Oleiros",
+   "lat": 41.6099554,
+   "lon": -8.4887497,
+   "municipality": "Vila Verde",
+   "district": "Braga",
+   "osm": "way/185099758",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Oriz",
    "lat": 41.7011798,
    "lon": -8.3726037,
@@ -5685,6 +6108,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Vilarinho",
+   "lat": 41.7040033,
+   "lon": -8.409441,
+   "municipality": "Vila Verde",
+   "district": "Braga",
+   "osm": "way/347382744",
+   "photo": null
+  },
+  {
    "name": "Cemitério do Mosteiro",
    "lat": 41.7309178,
    "lon": -8.3232405,
@@ -5781,6 +6213,15 @@
    "municipality": "Alfândega da Fé",
    "district": "Bragança",
    "osm": "way/187939291",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Vilarelhos",
+   "lat": 41.3518591,
+   "lon": -7.0362633,
+   "municipality": "Alfândega da Fé",
+   "district": "Bragança",
+   "osm": "way/187939266",
    "photo": null
   },
   {
@@ -5934,6 +6375,15 @@
    "municipality": "Bragança",
    "district": "Bragança",
    "osm": "way/1014497540",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Paçô de Rio Frio",
+   "lat": 41.7165717,
+   "lon": -6.6074458,
+   "municipality": "Bragança",
+   "district": "Bragança",
+   "osm": "way/543201219",
    "photo": null
   },
   {
@@ -6222,6 +6672,15 @@
    "municipality": "Macedo de Cavaleiros",
    "district": "Bragança",
    "osm": "way/944409667",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Vale de Prados",
+   "lat": 41.5517185,
+   "lon": -6.9430053,
+   "municipality": "Macedo de Cavaleiros",
+   "district": "Bragança",
+   "osm": "way/181413090",
    "photo": null
   },
   {
@@ -7332,6 +7791,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério do Colmeal da Torre",
+   "lat": 40.3812912,
+   "lon": -7.3338539,
+   "municipality": "Belmonte",
+   "district": "Castelo Branco",
+   "osm": "way/357561353",
+   "photo": null
+  },
+  {
    "name": "Cemitério Municipal",
    "lat": 39.8320521,
    "lon": -7.4914273,
@@ -7383,6 +7851,15 @@
    "municipality": "Castelo Branco",
    "district": "Castelo Branco",
    "osm": "way/213219795",
+   "photo": null
+  },
+  {
+   "name": "Cemitério dos Maxiais",
+   "lat": 39.7816985,
+   "lon": -7.5362457,
+   "municipality": "Castelo Branco",
+   "district": "Castelo Branco",
+   "osm": "way/308639205",
    "photo": null
   },
   {
@@ -7449,6 +7926,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Orjais",
+   "lat": 40.3392159,
+   "lon": -7.4079194,
+   "municipality": "Covilhã",
+   "district": "Castelo Branco",
+   "osm": "way/427095075",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Peraboa",
    "lat": 40.2559018,
    "lon": -7.3873567,
@@ -7482,6 +7968,24 @@
    "municipality": "Covilhã",
    "district": "Castelo Branco",
    "osm": "way/150887812",
+   "photo": null
+  },
+  {
+   "name": "Cemitério do Paul",
+   "lat": 40.1998457,
+   "lon": -7.6318814,
+   "municipality": "Covilhã",
+   "district": "Castelo Branco",
+   "osm": "way/23239051",
+   "photo": null
+  },
+  {
+   "name": "Cemitério do Teixoso",
+   "lat": 40.3124,
+   "lon": -7.456664,
+   "municipality": "Covilhã",
+   "district": "Castelo Branco",
+   "osm": "way/359196643",
    "photo": null
   },
   {
@@ -7629,6 +8133,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Aldeia de Santa Margarida",
+   "lat": 40.0608419,
+   "lon": -7.2718578,
+   "municipality": "Idanha-a-Nova",
+   "district": "Castelo Branco",
+   "osm": "way/356121813",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Monfortinho",
    "lat": 40.0009101,
    "lon": -6.9151742,
@@ -7647,12 +8160,39 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Oledo",
+   "lat": 39.9692715,
+   "lon": -7.3054922,
+   "municipality": "Idanha-a-Nova",
+   "district": "Castelo Branco",
+   "osm": "way/576888293",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Penha Garcia",
    "lat": 40.0443619,
    "lon": -7.0241604,
    "municipality": "Idanha-a-Nova",
    "district": "Castelo Branco",
    "osm": "way/132202112",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Amieira",
+   "lat": 39.9823698,
+   "lon": -7.9092043,
+   "municipality": "Oleiros",
+   "district": "Castelo Branco",
+   "osm": "way/318862743",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Cambas",
+   "lat": 40.0090718,
+   "lon": -7.8450336,
+   "municipality": "Oleiros",
+   "district": "Castelo Branco",
+   "osm": "way/358653745",
    "photo": null
   },
   {
@@ -7671,6 +8211,15 @@
    "municipality": "Oleiros",
    "district": "Castelo Branco",
    "osm": "way/318882566",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Sardeiras de Baixo",
+   "lat": 39.8795373,
+   "lon": -7.9324401,
+   "municipality": "Oleiros",
+   "district": "Castelo Branco",
+   "osm": "way/350465037",
    "photo": null
   },
   {
@@ -7707,6 +8256,15 @@
    "municipality": "Penamacor",
    "district": "Castelo Branco",
    "osm": "way/213253541",
+   "photo": null
+  },
+  {
+   "name": "Cemitério do Salvador",
+   "lat": 40.0857002,
+   "lon": -7.0906409,
+   "municipality": "Penamacor",
+   "district": "Castelo Branco",
+   "osm": "way/354196301",
    "photo": null
   },
   {
@@ -7764,6 +8322,51 @@
    "photo": null
   },
   {
+   "name": "Cemitério Municipal de Vila Velha de Ródão",
+   "lat": 39.6566275,
+   "lon": -7.6772462,
+   "municipality": "Vila Velha de Ródão",
+   "district": "Castelo Branco",
+   "osm": "way/712382627",
+   "photo": null
+  },
+  {
+   "name": "Cemitério da Serrasqueira",
+   "lat": 39.6841963,
+   "lon": -7.6309034,
+   "municipality": "Vila Velha de Ródão",
+   "district": "Castelo Branco",
+   "osm": "way/293823453",
+   "photo": null
+  },
+  {
+   "name": "Cemitério Municipal de Arganil",
+   "lat": 40.2204537,
+   "lon": -8.0581094,
+   "municipality": "Arganil",
+   "district": "Coimbra",
+   "osm": "way/269981926",
+   "photo": null
+  },
+  {
+   "name": "Cemitério da Fórnea",
+   "lat": 40.2001133,
+   "lon": -7.8464712,
+   "municipality": "Arganil",
+   "district": "Coimbra",
+   "osm": "way/250692195",
+   "photo": null
+  },
+  {
+   "name": "Cemitério da Malhada Chã",
+   "lat": 40.2022817,
+   "lon": -7.8085054,
+   "municipality": "Arganil",
+   "district": "Coimbra",
+   "osm": "way/1188454657",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Anseriz",
    "lat": 40.2811926,
    "lon": -7.9211719,
@@ -7779,6 +8382,15 @@
    "municipality": "Arganil",
    "district": "Coimbra",
    "osm": "way/1309855643",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Cepos",
+   "lat": 40.1567409,
+   "lon": -7.976727,
+   "municipality": "Arganil",
+   "district": "Coimbra",
+   "osm": "way/268364456",
    "photo": null
   },
   {
@@ -7818,12 +8430,39 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Pombeiro da Beira",
+   "lat": 40.2267964,
+   "lon": -8.1372146,
+   "municipality": "Arganil",
+   "district": "Coimbra",
+   "osm": "way/533399120",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Secarias",
    "lat": 40.2395057,
    "lon": -8.0354255,
    "municipality": "Arganil",
    "district": "Coimbra",
    "osm": "way/270183137",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de São Martinho da Cortiça",
+   "lat": 40.270966,
+   "lon": -8.1524221,
+   "municipality": "Arganil",
+   "district": "Coimbra",
+   "osm": "way/413688318",
+   "photo": null
+  },
+  {
+   "name": "Cemitério do Sarzedo",
+   "lat": 40.2464416,
+   "lon": -8.0759131,
+   "municipality": "Arganil",
+   "district": "Coimbra",
+   "osm": "way/310728276",
    "photo": null
   },
   {
@@ -7917,6 +8556,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Murtede",
+   "lat": 40.3567044,
+   "lon": -8.5046316,
+   "municipality": "Cantanhede",
+   "district": "Coimbra",
+   "osm": "way/1385768994",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Ourentã",
    "lat": 40.3578453,
    "lon": -8.5465844,
@@ -7962,6 +8610,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Alcarraques",
+   "lat": 40.2563659,
+   "lon": -8.4654848,
+   "municipality": "Coimbra",
+   "district": "Coimbra",
+   "osm": "way/303987776",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Ameal",
    "lat": 40.1907978,
    "lon": -8.5406433,
@@ -7986,6 +8643,24 @@
    "municipality": "Coimbra",
    "district": "Coimbra",
    "osm": "way/417105867",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Castelo Viegas",
+   "lat": 40.1628094,
+   "lon": -8.410912,
+   "municipality": "Coimbra",
+   "district": "Coimbra",
+   "osm": "way/186870848",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Ceira",
+   "lat": 40.171457,
+   "lon": -8.3899804,
+   "municipality": "Coimbra",
+   "district": "Coimbra",
+   "osm": "way/59524971",
    "photo": null
   },
   {
@@ -8178,12 +8853,30 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Lavos",
+   "lat": 40.0951544,
+   "lon": -8.8283409,
+   "municipality": "Figueira da Foz",
+   "district": "Coimbra",
+   "osm": "way/385151790",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Maiorca",
    "lat": 40.1692445,
    "lon": -8.7491301,
    "municipality": "Figueira da Foz",
    "district": "Coimbra",
    "osm": "way/116045739",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Moinhos da Gândara",
+   "lat": 40.2315701,
+   "lon": -8.7733818,
+   "municipality": "Figueira da Foz",
+   "district": "Coimbra",
+   "osm": "way/292348659",
    "photo": null
   },
   {
@@ -8196,12 +8889,48 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Santo Amaro da Boiça",
+   "lat": 40.1906647,
+   "lon": -8.7385399,
+   "municipality": "Figueira da Foz",
+   "district": "Coimbra",
+   "osm": "way/292334946",
+   "photo": null
+  },
+  {
    "name": "Cruzeiro do Cerco de Santo António",
    "lat": 40.1540978,
    "lon": -8.8537846,
    "municipality": "Figueira da Foz",
    "district": "Coimbra",
    "osm": "way/357013159",
+   "photo": null
+  },
+  {
+   "name": "Cemitério Municipal de Góis",
+   "lat": 40.1528459,
+   "lon": -8.1102509,
+   "municipality": "Góis",
+   "district": "Coimbra",
+   "osm": "way/352906928",
+   "photo": null
+  },
+  {
+   "name": "Cemitério Municipal de Ponte do Sótão",
+   "lat": 40.1425228,
+   "lon": -8.1450078,
+   "municipality": "Góis",
+   "district": "Coimbra",
+   "osm": "way/410112742",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Vila Nova do Ceira",
+   "lat": 40.1870655,
+   "lon": -8.1532136,
+   "municipality": "Góis",
+   "district": "Coimbra",
+   "osm": "way/569472274",
    "photo": null
   },
   {
@@ -8403,6 +9132,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério das Portas do Souto",
+   "lat": 40.1052833,
+   "lon": -7.7829787,
+   "municipality": "Pampilhosa da Serra",
+   "district": "Coimbra",
+   "osm": "way/319959880",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Armadouro",
    "lat": 40.062965,
    "lon": -7.8690773,
@@ -8412,12 +9150,66 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Carvalho",
+   "lat": 40.061305,
+   "lon": -8.0003463,
+   "municipality": "Pampilhosa da Serra",
+   "district": "Coimbra",
+   "osm": "way/356919308",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Dornelas do Zêzere",
+   "lat": 40.103602,
+   "lon": -7.7434772,
+   "municipality": "Pampilhosa da Serra",
+   "district": "Coimbra",
+   "osm": "way/245132256",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Fajão",
+   "lat": 40.1482628,
+   "lon": -7.9176321,
+   "municipality": "Pampilhosa da Serra",
+   "district": "Coimbra",
+   "osm": "way/236468011",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Maria Gomes",
+   "lat": 40.004462,
+   "lon": -7.9831176,
+   "municipality": "Pampilhosa da Serra",
+   "district": "Coimbra",
+   "osm": "way/293930575",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Portela do Fojo",
+   "lat": 39.9833354,
+   "lon": -8.0640026,
+   "municipality": "Pampilhosa da Serra",
+   "district": "Coimbra",
+   "osm": "way/292229355",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Porto de Vacas",
    "lat": 40.0811209,
    "lon": -7.7875133,
    "municipality": "Pampilhosa da Serra",
    "district": "Coimbra",
    "osm": "way/258818273",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Unhais-o-Velho",
+   "lat": 40.130502,
+   "lon": -7.8141288,
+   "municipality": "Pampilhosa da Serra",
+   "district": "Coimbra",
+   "osm": "way/543195116",
    "photo": null
   },
   {
@@ -8436,6 +9228,15 @@
    "municipality": "Pampilhosa da Serra",
    "district": "Coimbra",
    "osm": "way/227068867",
+   "photo": null
+  },
+  {
+   "name": "Cemitério da Carvoeira",
+   "lat": 40.2668403,
+   "lon": -8.2776079,
+   "municipality": "Penacova",
+   "district": "Coimbra",
+   "osm": "way/384119870",
    "photo": null
   },
   {
@@ -8475,6 +9276,24 @@
    "photo": null
   },
   {
+   "name": "Cemitério do Carvalhal de Mançores",
+   "lat": 40.2989024,
+   "lon": -8.2675702,
+   "municipality": "Penacova",
+   "district": "Coimbra",
+   "osm": "way/1041291213",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Penela",
+   "lat": 40.0273835,
+   "lon": -8.3881839,
+   "municipality": "Penela",
+   "district": "Coimbra",
+   "osm": "way/327896795",
+   "photo": null
+  },
+  {
    "name": "Cemitério",
    "lat": 40.0321787,
    "lon": -8.6499552,
@@ -8499,6 +9318,15 @@
    "municipality": "Soure",
    "district": "Coimbra",
    "osm": "way/438883620",
+   "photo": null
+  },
+  {
+   "name": "Cemitério da Vinha da Rainha",
+   "lat": 40.0656508,
+   "lon": -8.7273404,
+   "municipality": "Soure",
+   "district": "Coimbra",
+   "osm": "way/559936393",
    "photo": null
   },
   {
@@ -8529,6 +9357,24 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Pombalinho",
+   "lat": 40.0142455,
+   "lon": -8.4667039,
+   "municipality": "Soure",
+   "district": "Coimbra",
+   "osm": "way/560083157",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Queitide",
+   "lat": 40.0411008,
+   "lon": -8.7098181,
+   "municipality": "Soure",
+   "district": "Coimbra",
+   "osm": "way/815758870",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Samuel",
    "lat": 40.0959031,
    "lon": -8.7046102,
@@ -8547,12 +9393,39 @@
    "photo": null
   },
   {
+   "name": "Cemitério Municipal de Tábua",
+   "lat": 40.3617122,
+   "lon": -8.0369239,
+   "municipality": "Tábua",
+   "district": "Coimbra",
+   "osm": "way/323097286",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Candosa",
    "lat": 40.3487287,
    "lon": -7.9731634,
    "municipality": "Tábua",
    "district": "Coimbra",
    "osm": "way/344598830",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Meda de Mouros",
+   "lat": 40.273775,
+   "lon": -8.0211453,
+   "municipality": "Tábua",
+   "district": "Coimbra",
+   "osm": "way/1091285012",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de São João da Boa Vista",
+   "lat": 40.3399038,
+   "lon": -8.0110757,
+   "municipality": "Tábua",
+   "district": "Coimbra",
+   "osm": "way/1320131863",
    "photo": null
   },
   {
@@ -9654,6 +10527,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério Municipal de Manteigas",
+   "lat": 40.4045666,
+   "lon": -7.5355416,
+   "municipality": "Manteigas",
+   "district": "Guarda",
+   "osm": "way/428981561",
+   "photo": null
+  },
+  {
    "name": "Cemitério",
    "lat": 40.9076632,
    "lon": -7.2954111,
@@ -9750,6 +10632,15 @@
    "municipality": "Pinhel",
    "district": "Guarda",
    "osm": "way/230479321",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Ervedosa",
+   "lat": 40.8456208,
+   "lon": -7.1761282,
+   "municipality": "Pinhel",
+   "district": "Guarda",
+   "osm": "way/96685632",
    "photo": null
   },
   {
@@ -10482,12 +11373,39 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Almoster",
+   "lat": 39.8459809,
+   "lon": -8.4451595,
+   "municipality": "Alvaiázere",
+   "district": "Leiria",
+   "osm": "way/101567628",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Alvaiázere",
+   "lat": 39.8228103,
+   "lon": -8.3837146,
+   "municipality": "Alvaiázere",
+   "district": "Leiria",
+   "osm": "way/101567636",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Maçãs de Caminho",
    "lat": 39.8487105,
    "lon": -8.3891088,
    "municipality": "Alvaiázere",
    "district": "Leiria",
    "osm": "way/256103491",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Pelmá",
+   "lat": 39.7723451,
+   "lon": -8.4551945,
+   "municipality": "Alvaiázere",
+   "district": "Leiria",
+   "osm": "way/422727727",
    "photo": null
   },
   {
@@ -10551,6 +11469,15 @@
    "municipality": "Bombarral",
    "district": "Leiria",
    "osm": "way/232694535",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de São José (Vale Covo)",
+   "lat": 39.2498255,
+   "lon": -9.1730761,
+   "municipality": "Bombarral",
+   "district": "Leiria",
+   "osm": "way/514288637",
    "photo": null
   },
   {
@@ -10698,6 +11625,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério Municipal de Figueiró dos Vinhos",
+   "lat": 39.8986407,
+   "lon": -8.2745385,
+   "municipality": "Figueiró dos Vinhos",
+   "district": "Leiria",
+   "osm": "way/314652778",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Arega",
    "lat": 39.8472632,
    "lon": -8.3189965,
@@ -10761,6 +11697,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério da Barreira",
+   "lat": 39.6912927,
+   "lon": -8.7938302,
+   "municipality": "Leiria",
+   "district": "Leiria",
+   "osm": "way/704403555",
+   "photo": null
+  },
+  {
    "name": "Cemitério da Maceira",
    "lat": 39.6836095,
    "lon": -8.88474,
@@ -10788,6 +11733,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Cortes",
+   "lat": 39.6981193,
+   "lon": -8.7800128,
+   "municipality": "Leiria",
+   "district": "Leiria",
+   "osm": "way/303245352",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Monte Real",
    "lat": 39.8481016,
    "lon": -8.8619587,
@@ -10806,6 +11760,42 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Mourã",
+   "lat": 39.7147415,
+   "lon": -8.8079707,
+   "municipality": "Leiria",
+   "district": "Leiria",
+   "osm": "way/713777246",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Parceiros",
+   "lat": 39.7361954,
+   "lon": -8.8485287,
+   "municipality": "Leiria",
+   "district": "Leiria",
+   "osm": "way/279996718",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Pernelhas",
+   "lat": 39.7131289,
+   "lon": -8.8631626,
+   "municipality": "Leiria",
+   "district": "Leiria",
+   "osm": "way/1410039482",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Pousos",
+   "lat": 39.7355116,
+   "lon": -8.7695441,
+   "municipality": "Leiria",
+   "district": "Leiria",
+   "osm": "way/175877242",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Regueira de Pontes",
    "lat": 39.797218,
    "lon": -8.8361805,
@@ -10821,6 +11811,15 @@
    "municipality": "Leiria",
    "district": "Leiria",
    "osm": "way/175877243",
+   "photo": null
+  },
+  {
+   "name": "Cemitério do Vidigal",
+   "lat": 39.7244999,
+   "lon": -8.7737853,
+   "municipality": "Leiria",
+   "district": "Leiria",
+   "osm": "way/1110392702",
    "photo": null
   },
   {
@@ -10869,6 +11868,33 @@
    "photo": null
   },
   {
+   "name": "Cemitério da Pederneira",
+   "lat": 39.5946954,
+   "lon": -9.0646403,
+   "municipality": "Nazaré",
+   "district": "Leiria",
+   "osm": "way/138253747",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Famalicão",
+   "lat": 39.5338279,
+   "lon": -9.0828434,
+   "municipality": "Nazaré",
+   "district": "Leiria",
+   "osm": "way/158200529",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Fanhais",
+   "lat": 39.6239108,
+   "lon": -8.9957108,
+   "municipality": "Nazaré",
+   "district": "Leiria",
+   "osm": "way/966611731",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Valado dos Frades",
    "lat": 39.5868568,
    "lon": -9.0331855,
@@ -10896,6 +11922,24 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Vila Facaia",
+   "lat": 39.9316355,
+   "lon": -8.2199079,
+   "municipality": "Pedrógão Grande",
+   "district": "Leiria",
+   "osm": "way/295893467",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Atouguia da Baleia",
+   "lat": 39.3381539,
+   "lon": -9.3299172,
+   "municipality": "Peniche",
+   "district": "Leiria",
+   "osm": "way/1205085732",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Ferrel",
    "lat": 39.364277,
    "lon": -9.310367,
@@ -10911,6 +11955,24 @@
    "municipality": "Peniche",
    "district": "Leiria",
    "osm": "way/137250685",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Serra d'El-Rei",
+   "lat": 39.3292622,
+   "lon": -9.2729653,
+   "municipality": "Peniche",
+   "district": "Leiria",
+   "osm": "way/139265062",
+   "photo": null
+  },
+  {
+   "name": "Cemitério da Ranha de Baixo",
+   "lat": 39.8797199,
+   "lon": -8.67366,
+   "municipality": "Pombal",
+   "district": "Leiria",
+   "osm": "way/508031241",
    "photo": null
   },
   {
@@ -10932,12 +11994,48 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Aldeia dos Redondos",
+   "lat": 39.963903,
+   "lon": -8.6492224,
+   "municipality": "Pombal",
+   "district": "Leiria",
+   "osm": "way/815989514",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Carriço",
    "lat": 39.9889233,
    "lon": -8.8009349,
    "municipality": "Pombal",
    "district": "Leiria",
    "osm": "way/436244193",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Carvalhais/Valdeira",
+   "lat": 39.8732459,
+   "lon": -8.6474177,
+   "municipality": "Pombal",
+   "district": "Leiria",
+   "osm": "way/388786785",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Casal Velho",
+   "lat": 39.9079828,
+   "lon": -8.6685041,
+   "municipality": "Pombal",
+   "district": "Leiria",
+   "osm": "way/543194708",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Crespos",
+   "lat": 39.9115562,
+   "lon": -8.696435,
+   "municipality": "Pombal",
+   "district": "Leiria",
+   "osm": "way/824300135",
    "photo": null
   },
   {
@@ -10950,12 +12048,39 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Pombal (Cidade)",
+   "lat": 39.9123125,
+   "lon": -8.6227201,
+   "municipality": "Pombal",
+   "district": "Leiria",
+   "osm": "way/169322982",
+   "photo": null
+  },
+  {
+   "name": "Cemitério do Travasso",
+   "lat": 39.8928748,
+   "lon": -8.6678038,
+   "municipality": "Pombal",
+   "district": "Leiria",
+   "osm": "way/819296732",
+   "photo": null
+  },
+  {
    "name": "Cemitério Velho de Porto de Mós",
    "lat": 39.6034167,
    "lon": -8.8178486,
    "municipality": "Porto de Mós",
    "district": "Leiria",
    "osm": "way/145419957",
+   "photo": null
+  },
+  {
+   "name": "Cemitério da Fonte do Oleiro",
+   "lat": 39.6221272,
+   "lon": -8.8102723,
+   "municipality": "Porto de Mós",
+   "district": "Leiria",
+   "osm": "way/406112778",
    "photo": null
   },
   {
@@ -11139,6 +12264,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério da Ota",
+   "lat": 39.1073746,
+   "lon": -8.993892,
+   "municipality": "Alenquer",
+   "district": "Lisboa",
+   "osm": "way/359634027",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Alenquer (Santo Estêvão)",
    "lat": 39.0527931,
    "lon": -9.0125297,
@@ -11180,12 +12314,30 @@
    }
   },
   {
+   "name": "Cemitério de Arranhó",
+   "lat": 38.9553017,
+   "lon": -9.1370986,
+   "municipality": "Arruda dos Vinhos",
+   "district": "Lisboa",
+   "osm": "way/1159199798",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Arruda dos Vinhos",
    "lat": 38.9792018,
    "lon": -9.0728649,
    "municipality": "Arruda dos Vinhos",
    "district": "Lisboa",
    "osm": "way/364640774",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Cardosas",
+   "lat": 38.9749474,
+   "lon": -9.0375995,
+   "municipality": "Arruda dos Vinhos",
+   "district": "Lisboa",
+   "osm": "way/364664997",
    "photo": null
   },
   {
@@ -11212,6 +12364,42 @@
    }
   },
   {
+   "name": "Cemitério de Aveiras de Cima",
+   "lat": 39.1301269,
+   "lon": -8.8930271,
+   "municipality": "Azambuja",
+   "district": "Lisboa",
+   "osm": "way/451073671",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Azambuja",
+   "lat": 39.0642465,
+   "lon": -8.8802163,
+   "municipality": "Azambuja",
+   "district": "Lisboa",
+   "osm": "way/155077382",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Tagarro",
+   "lat": 39.2212763,
+   "lon": -8.979703,
+   "municipality": "Azambuja",
+   "district": "Lisboa",
+   "osm": "way/1059980433",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Vale do Paraíso",
+   "lat": 39.1086765,
+   "lon": -8.8849422,
+   "municipality": "Azambuja",
+   "district": "Lisboa",
+   "osm": "way/158333255",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Vila Nova da Rainha",
    "lat": 39.0462831,
    "lon": -8.932744,
@@ -11227,6 +12415,15 @@
    "municipality": "Azambuja",
    "district": "Lisboa",
    "osm": "way/543194723",
+   "photo": null
+  },
+  {
+   "name": "Cemitério Municipal do Cadaval",
+   "lat": 39.2347836,
+   "lon": -9.0949984,
+   "municipality": "Cadaval",
+   "district": "Lisboa",
+   "osm": "way/602751978",
    "photo": null
   },
   {
@@ -11493,12 +12690,39 @@
    "photo": null
   },
   {
+   "name": "Cemitério Paroquial de Sacavém",
+   "lat": 38.7918838,
+   "lon": -9.1058319,
+   "municipality": "Loures",
+   "district": "Lisboa",
+   "osm": "way/194072052",
+   "photo": null
+  },
+  {
+   "name": "Cemitério Paroquial de São Julião do Tojal",
+   "lat": 38.8574665,
+   "lon": -9.1313392,
+   "municipality": "Loures",
+   "district": "Lisboa",
+   "osm": "way/152349465",
+   "photo": null
+  },
+  {
    "name": "Cemitério Paroquial do Arneiro",
    "lat": 38.899955,
    "lon": -9.1209415,
    "municipality": "Loures",
    "district": "Lisboa",
    "osm": "way/158599647",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Frielas",
+   "lat": 38.8267448,
+   "lon": -9.1430055,
+   "municipality": "Loures",
+   "district": "Lisboa",
+   "osm": "way/405296713",
    "photo": null
   },
   {
@@ -11546,6 +12770,33 @@
     "license": "CC BY-SA 4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cemit%C3%A9rio_de_S%C3%A3o_Jo%C3%A3o_da_Talha,_Loures_01.jpg"
    }
+  },
+  {
+   "name": "Cemitério de Unhos",
+   "lat": 38.8236625,
+   "lon": -9.1256185,
+   "municipality": "Loures",
+   "district": "Lisboa",
+   "osm": "way/697192495",
+   "photo": null
+  },
+  {
+   "name": "Cemitério da Abelheira",
+   "lat": 39.2825677,
+   "lon": -9.308137,
+   "municipality": "Lourinhã",
+   "district": "Lisboa",
+   "osm": "way/690192488",
+   "photo": null
+  },
+  {
+   "name": "Cemitério da Atalaia",
+   "lat": 39.2388548,
+   "lon": -9.3290952,
+   "municipality": "Lourinhã",
+   "district": "Lisboa",
+   "osm": "way/231091403",
+   "photo": null
   },
   {
    "name": "Cemitério da Lourinhã",
@@ -11598,6 +12849,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério da Azueira",
+   "lat": 39.0100094,
+   "lon": -9.2829813,
+   "municipality": "Mafra",
+   "district": "Lisboa",
+   "osm": "way/236565851",
+   "photo": null
+  },
+  {
    "name": "Cemitério da Malveira",
    "lat": 38.9289259,
    "lon": -9.268454,
@@ -11640,6 +12900,15 @@
    "municipality": "Mafra",
    "district": "Lisboa",
    "osm": "way/1090284121",
+   "photo": null
+  },
+  {
+   "name": "Cemitério do Sobral da Abelheira",
+   "lat": 38.990866,
+   "lon": -9.3317428,
+   "municipality": "Mafra",
+   "district": "Lisboa",
+   "osm": "way/153733027",
    "photo": null
   },
   {
@@ -11816,6 +13085,15 @@
    }
   },
   {
+   "name": "Cemitério Paroquial de Sapataria",
+   "lat": 38.9654339,
+   "lon": -9.1961478,
+   "municipality": "Sobral de Monte Agraço",
+   "district": "Lisboa",
+   "osm": "way/161786230",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Santo Quintino",
    "lat": 39.0042646,
    "lon": -9.1439234,
@@ -11858,6 +13136,24 @@
    "municipality": "Torres Vedras",
    "district": "Lisboa",
    "osm": "way/1096317807",
+   "photo": null
+  },
+  {
+   "name": "Cemitério da Freiria",
+   "lat": 39.0289521,
+   "lon": -9.3216272,
+   "municipality": "Torres Vedras",
+   "district": "Lisboa",
+   "osm": "way/338476814",
+   "photo": null
+  },
+  {
+   "name": "Cemitério da Ponte do Rol",
+   "lat": 39.0892716,
+   "lon": -9.3094457,
+   "municipality": "Torres Vedras",
+   "district": "Lisboa",
+   "osm": "way/280769105",
    "photo": null
   },
   {
@@ -11915,6 +13211,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de São Pedro da Cadeira",
+   "lat": 39.06945,
+   "lon": -9.3788253,
+   "municipality": "Torres Vedras",
+   "district": "Lisboa",
+   "osm": "way/128616483",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Vila Facaia",
    "lat": 39.1574021,
    "lon": -9.2454215,
@@ -11924,12 +13229,39 @@
    "photo": null
   },
   {
+   "name": "Cemitério Municipal de Vila Franca de Xira",
+   "lat": 38.9508591,
+   "lon": -8.9911632,
+   "municipality": "Vila Franca de Xira",
+   "district": "Lisboa",
+   "osm": "way/23824494",
+   "photo": null
+  },
+  {
    "name": "Cemitério Novo da Póvoa de Santa Iria",
    "lat": 38.8659217,
    "lon": -9.0743028,
    "municipality": "Vila Franca de Xira",
    "district": "Lisboa",
    "osm": "way/832613421",
+   "photo": null
+  },
+  {
+   "name": "Cemitério da Castanheira do Ribatejo",
+   "lat": 38.9925087,
+   "lon": -8.9731628,
+   "municipality": "Vila Franca de Xira",
+   "district": "Lisboa",
+   "osm": "way/448517481",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Alhandra",
+   "lat": 38.9292109,
+   "lon": -9.0081236,
+   "municipality": "Vila Franca de Xira",
+   "district": "Lisboa",
+   "osm": "way/155294331",
    "photo": null
   },
   {
@@ -12302,6 +13634,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério da Tabua",
+   "lat": 32.6774949,
+   "lon": -17.0791195,
+   "municipality": "Ribeira Brava",
+   "district": "Madeira",
+   "osm": "way/144170194",
+   "photo": null
+  },
+  {
    "name": "Cemitério de São Paulo",
    "lat": 32.6954481,
    "lon": -17.0277717,
@@ -12464,6 +13805,24 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Chancelaria",
+   "lat": 39.2529759,
+   "lon": -7.8114995,
+   "municipality": "Alter do Chão",
+   "district": "Portalegre",
+   "osm": "way/161962261",
+   "photo": null
+  },
+  {
+   "name": "Cemitério Municipal de Arronches",
+   "lat": 39.1212617,
+   "lon": -7.2896034,
+   "municipality": "Arronches",
+   "district": "Portalegre",
+   "osm": "way/161824273",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Mosteiros",
    "lat": 39.1734025,
    "lon": -7.2913232,
@@ -12491,12 +13850,66 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Aldeia Velha",
+   "lat": 39.0965321,
+   "lon": -8.0287862,
+   "municipality": "Avis",
+   "district": "Portalegre",
+   "osm": "way/682147473",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Avis",
    "lat": 39.050784,
    "lon": -7.883674,
    "municipality": "Avis",
    "district": "Portalegre",
    "osm": "way/552605646",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Benavila",
+   "lat": 39.1044725,
+   "lon": -7.8726598,
+   "municipality": "Avis",
+   "district": "Portalegre",
+   "osm": "way/239020191",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Nossa Senhora da Graça dos Degolados",
+   "lat": 39.0605717,
+   "lon": -7.1243162,
+   "municipality": "Campo Maior",
+   "district": "Portalegre",
+   "osm": "way/159149009",
+   "photo": null
+  },
+  {
+   "name": "Cemitério Municipal de Castelo de Vide",
+   "lat": 39.4097917,
+   "lon": -7.4496437,
+   "municipality": "Castelo de Vide",
+   "district": "Portalegre",
+   "osm": "way/143556611",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Póvoa e Meadas",
+   "lat": 39.5104089,
+   "lon": -7.5125939,
+   "municipality": "Castelo de Vide",
+   "district": "Portalegre",
+   "osm": "way/326471628",
+   "photo": null
+  },
+  {
+   "name": "Cemitério da Freguesia de Aldeia da Mata",
+   "lat": 39.3013512,
+   "lon": -7.7287581,
+   "municipality": "Crato",
+   "district": "Portalegre",
+   "osm": "way/207431538",
    "photo": null
   },
   {
@@ -12581,6 +13994,78 @@
    "photo": null
   },
   {
+   "name": "Cemitério de São Saturnino",
+   "lat": 39.0342699,
+   "lon": -7.551049,
+   "municipality": "Fronteira",
+   "district": "Portalegre",
+   "osm": "way/1077787503",
+   "photo": null
+  },
+  {
+   "name": "Cemitério das Degracias",
+   "lat": 39.4491408,
+   "lon": -7.8991586,
+   "municipality": "Gavião",
+   "district": "Portalegre",
+   "osm": "way/1099403892",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Atalaia",
+   "lat": 39.4525663,
+   "lon": -7.8789823,
+   "municipality": "Gavião",
+   "district": "Portalegre",
+   "osm": "way/1098900645",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Gavião",
+   "lat": 39.4591372,
+   "lon": -7.935179,
+   "municipality": "Gavião",
+   "district": "Portalegre",
+   "osm": "way/643525170",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Marvão",
+   "lat": 39.404508,
+   "lon": -7.3829286,
+   "municipality": "Marvão",
+   "district": "Portalegre",
+   "osm": "way/252207189",
+   "photo": null
+  },
+  {
+   "name": "Cemitério do Porto da Espada",
+   "lat": 39.3524041,
+   "lon": -7.3562184,
+   "municipality": "Marvão",
+   "district": "Portalegre",
+   "osm": "way/294826102",
+   "photo": null
+  },
+  {
+   "name": "Cemitério Municipal de Monforte",
+   "lat": 39.0499073,
+   "lon": -7.4410156,
+   "municipality": "Monforte",
+   "district": "Portalegre",
+   "osm": "way/162186006",
+   "photo": null
+  },
+  {
+   "name": "Cemitério Municipal de Nisa",
+   "lat": 39.51299,
+   "lon": -7.6376425,
+   "municipality": "Nisa",
+   "district": "Portalegre",
+   "osm": "way/293423076",
+   "photo": null
+  },
+  {
    "name": "Cemitério São Simão",
    "lat": 39.5758219,
    "lon": -7.6123557,
@@ -12617,6 +14102,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Foros de Arrão",
+   "lat": 39.1741872,
+   "lon": -8.2537689,
+   "municipality": "Ponte de Sor",
+   "district": "Portalegre",
+   "osm": "way/540489969",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Galveias",
    "lat": 39.1497481,
    "lon": -7.9952534,
@@ -12644,12 +14138,48 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Ponte de Sor",
+   "lat": 39.2425566,
+   "lon": -8.0163517,
+   "municipality": "Ponte de Sor",
+   "district": "Portalegre",
+   "osm": "way/157099927",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Tramaga",
+   "lat": 39.2174563,
+   "lon": -8.0389604,
+   "municipality": "Ponte de Sor",
+   "district": "Portalegre",
+   "osm": "way/895174736",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Vale de Arco",
    "lat": 39.3506155,
    "lon": -7.955671,
    "municipality": "Ponte de Sor",
    "district": "Portalegre",
    "osm": "way/358197452",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Alagoa",
+   "lat": 39.3560697,
+   "lon": -7.5459118,
+   "municipality": "Portalegre",
+   "district": "Portalegre",
+   "osm": "way/296201480",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Urra",
+   "lat": 39.2366077,
+   "lon": -7.3876654,
+   "municipality": "Portalegre",
+   "district": "Portalegre",
+   "osm": "way/303871794",
    "photo": null
   },
   {
@@ -12662,12 +14192,48 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Cano",
+   "lat": 38.9583031,
+   "lon": -7.7658529,
+   "municipality": "Sousel",
+   "district": "Portalegre",
+   "osm": "way/238738433",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Casa Branca",
+   "lat": 38.9431053,
+   "lon": -7.8096784,
+   "municipality": "Sousel",
+   "district": "Portalegre",
+   "osm": "way/132287363",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Santo Amaro",
+   "lat": 38.968445,
+   "lon": -7.5863822,
+   "municipality": "Sousel",
+   "district": "Portalegre",
+   "osm": "way/101163557",
+   "photo": null
+  },
+  {
    "name": "Cemitério Figueiró (Santigo)",
    "lat": 41.303997,
    "lon": -8.1626907,
    "municipality": "Amarante",
    "district": "Porto",
    "osm": "way/170280475",
+   "photo": null
+  },
+  {
+   "name": "Cemitério Municipal de Amarante",
+   "lat": 41.2774996,
+   "lon": -8.0786797,
+   "municipality": "Amarante",
+   "district": "Porto",
+   "osm": "way/150016728",
    "photo": null
   },
   {
@@ -12886,6 +14452,15 @@
    "municipality": "Amarante",
    "district": "Porto",
    "osm": "way/252370744",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Rebordelo",
+   "lat": 41.3430249,
+   "lon": -7.985104,
+   "municipality": "Amarante",
+   "district": "Porto",
+   "osm": "way/310065886",
    "photo": null
   },
   {
@@ -14286,6 +15861,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Recarei",
+   "lat": 41.155191,
+   "lon": -8.4104278,
+   "municipality": "Paredes",
+   "district": "Porto",
+   "osm": "way/124907131",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Santa Comba",
    "lat": 41.117336,
    "lon": -8.4053961,
@@ -14430,6 +16014,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Abragão",
+   "lat": 41.157113,
+   "lon": -8.2215421,
+   "municipality": "Penafiel",
+   "district": "Porto",
+   "osm": "way/306530364",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Bustelo",
    "lat": 41.2273768,
    "lon": -8.2659331,
@@ -14445,6 +16038,15 @@
    "municipality": "Penafiel",
    "district": "Porto",
    "osm": "way/128272675",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Castelões",
+   "lat": 41.2339475,
+   "lon": -8.1889011,
+   "municipality": "Penafiel",
+   "district": "Porto",
+   "osm": "way/1323152299",
    "photo": null
   },
   {
@@ -15832,12 +17434,57 @@
    "photo": null
   },
   {
+   "name": "Cemitério Municipal de Alcanena",
+   "lat": 39.4557167,
+   "lon": -8.6686232,
+   "municipality": "Alcanena",
+   "district": "Santarém",
+   "osm": "way/116985384",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Louriceira",
+   "lat": 39.4256055,
+   "lon": -8.665488,
+   "municipality": "Alcanena",
+   "district": "Santarém",
+   "osm": "way/360372418",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Malhou",
+   "lat": 39.425944,
+   "lon": -8.690162,
+   "municipality": "Alcanena",
+   "district": "Santarém",
+   "osm": "way/665831460",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Monsanto",
+   "lat": 39.4646888,
+   "lon": -8.7069347,
+   "municipality": "Alcanena",
+   "district": "Santarém",
+   "osm": "way/314934565",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Serra de Santo António",
    "lat": 39.5133189,
    "lon": -8.7311514,
    "municipality": "Alcanena",
    "district": "Santarém",
    "osm": "way/327632440",
+   "photo": null
+  },
+  {
+   "name": "Cemitério do Covão do Feto",
+   "lat": 39.4915706,
+   "lon": -8.695778,
+   "municipality": "Alcanena",
+   "district": "Santarém",
+   "osm": "way/583874526",
    "photo": null
   },
   {
@@ -15850,12 +17497,39 @@
    "photo": null
   },
   {
+   "name": "Cemitério Municipal da Barrosa",
+   "lat": 38.9567526,
+   "lon": -8.751565,
+   "municipality": "Benavente",
+   "district": "Santarém",
+   "osm": "way/309079130",
+   "photo": null
+  },
+  {
+   "name": "Cemitério Municipal de Benavente",
+   "lat": 38.9802387,
+   "lon": -8.8040957,
+   "municipality": "Benavente",
+   "district": "Santarém",
+   "osm": "way/554336099",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Foros da Charneca",
    "lat": 38.9140316,
    "lon": -8.6763965,
    "municipality": "Benavente",
    "district": "Santarém",
    "osm": "way/550935934",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Foros de Almada",
+   "lat": 38.8684503,
+   "lon": -8.690692,
+   "municipality": "Benavente",
+   "district": "Santarém",
+   "osm": "way/664248978",
    "photo": null
   },
   {
@@ -15874,6 +17548,24 @@
    "municipality": "Benavente",
    "district": "Santarém",
    "osm": "way/550951655",
+   "photo": null
+  },
+  {
+   "name": "Cemitério Municipal do Cartaxo",
+   "lat": 39.1522038,
+   "lon": -8.7828726,
+   "municipality": "Cartaxo",
+   "district": "Santarém",
+   "osm": "way/152806826",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Pontével",
+   "lat": 39.1463998,
+   "lon": -8.8351016,
+   "municipality": "Cartaxo",
+   "district": "Santarém",
+   "osm": "way/153166546",
    "photo": null
   },
   {
@@ -15931,6 +17623,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Azervadinha",
+   "lat": 38.9611165,
+   "lon": -8.4780419,
+   "municipality": "Coruche",
+   "district": "Santarém",
+   "osm": "way/622832909",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Branca",
    "lat": 38.8433079,
    "lon": -8.5834955,
@@ -15973,6 +17674,15 @@
    "municipality": "Entroncamento",
    "district": "Santarém",
    "osm": "way/154300584",
+   "photo": null
+  },
+  {
+   "name": "Cemitério da Vila de Ferreira do Zêzere",
+   "lat": 39.6928364,
+   "lon": -8.2945701,
+   "municipality": "Ferreira do Zêzere",
+   "district": "Santarém",
+   "osm": "way/183237982",
    "photo": null
   },
   {
@@ -16039,6 +17749,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Casal dos Bernardos",
+   "lat": 39.7605011,
+   "lon": -8.5295587,
+   "municipality": "Ourém",
+   "district": "Santarém",
+   "osm": "way/422099292",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Fontainhas",
    "lat": 39.6658434,
    "lon": -8.5194929,
@@ -16063,6 +17782,15 @@
    "municipality": "Ourém",
    "district": "Santarém",
    "osm": "way/312404959",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Gondemaria",
+   "lat": 39.6890769,
+   "lon": -8.6154031,
+   "municipality": "Ourém",
+   "district": "Santarém",
+   "osm": "way/101944524",
    "photo": null
   },
   {
@@ -16351,6 +18079,15 @@
    "municipality": "Tomar",
    "district": "Santarém",
    "osm": "way/230163035",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de São Pedro de Tomar",
+   "lat": 39.5624478,
+   "lon": -8.355468,
+   "municipality": "Tomar",
+   "district": "Santarém",
+   "osm": "way/1151645136",
    "photo": null
   },
   {
@@ -17074,6 +18811,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Aguiã",
+   "lat": 41.8811745,
+   "lon": -8.4366487,
+   "municipality": "Arcos de Valdevez",
+   "district": "Viana do Castelo",
+   "osm": "way/207760580",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Eiras",
    "lat": 41.9260398,
    "lon": -8.470085,
@@ -17092,6 +18838,24 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Grade",
+   "lat": 41.8701181,
+   "lon": -8.3672449,
+   "municipality": "Arcos de Valdevez",
+   "district": "Viana do Castelo",
+   "osm": "relation/16757788",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Jolda (São Paio)",
+   "lat": 41.7923398,
+   "lon": -8.4982548,
+   "municipality": "Arcos de Valdevez",
+   "district": "Viana do Castelo",
+   "osm": "way/420026664",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Mei",
    "lat": 41.9198066,
    "lon": -8.4660597,
@@ -17101,12 +18865,30 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Paradela",
+   "lat": 41.882349,
+   "lon": -8.2181464,
+   "municipality": "Arcos de Valdevez",
+   "district": "Viana do Castelo",
+   "osm": "way/1091017470",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Paçô",
    "lat": 41.8331766,
    "lon": -8.409289,
    "municipality": "Arcos de Valdevez",
    "district": "Viana do Castelo",
    "osm": "way/235128163",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Prozelo",
+   "lat": 41.8665289,
+   "lon": -8.4399966,
+   "municipality": "Arcos de Valdevez",
+   "district": "Viana do Castelo",
+   "osm": "way/226060713",
    "photo": null
   },
   {
@@ -17308,6 +19090,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Vila Praia de Âncora",
+   "lat": 41.8136114,
+   "lon": -8.8456954,
+   "municipality": "Caminha",
+   "district": "Viana do Castelo",
+   "osm": "way/154568282",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Vilar de Mouros",
    "lat": 41.889425,
    "lon": -8.7985021,
@@ -17353,12 +19144,75 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Chaviães",
+   "lat": 42.1325648,
+   "lon": -8.2490206,
+   "municipality": "Melgaço",
+   "district": "Viana do Castelo",
+   "osm": "way/137244732",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Cousso",
    "lat": 42.0613004,
    "lon": -8.2999652,
    "municipality": "Melgaço",
    "district": "Viana do Castelo",
    "osm": "way/237110576",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Fiães",
+   "lat": 42.1044601,
+   "lon": -8.2110463,
+   "municipality": "Melgaço",
+   "district": "Viana do Castelo",
+   "osm": "way/375705157",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Paderne",
+   "lat": 42.0898145,
+   "lon": -8.2739961,
+   "municipality": "Melgaço",
+   "district": "Viana do Castelo",
+   "osm": "way/137244730",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Paços",
+   "lat": 42.1341889,
+   "lon": -8.2094473,
+   "municipality": "Melgaço",
+   "district": "Viana do Castelo",
+   "osm": "way/137244731",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Prado",
+   "lat": 42.1087143,
+   "lon": -8.2661736,
+   "municipality": "Melgaço",
+   "district": "Viana do Castelo",
+   "osm": "way/375380606",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Remoães",
+   "lat": 42.1094507,
+   "lon": -8.2820586,
+   "municipality": "Melgaço",
+   "district": "Viana do Castelo",
+   "osm": "way/1420341092",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de São Paio",
+   "lat": 42.0921601,
+   "lon": -8.2647728,
+   "municipality": "Melgaço",
+   "district": "Viana do Castelo",
+   "osm": "way/186972284",
    "photo": null
   },
   {
@@ -17530,6 +19384,15 @@
    "municipality": "Ponte da Barca",
    "district": "Viana do Castelo",
    "osm": "way/333289182",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Nogueira",
+   "lat": 41.7858641,
+   "lon": -8.4220941,
+   "municipality": "Ponte da Barca",
+   "district": "Viana do Castelo",
+   "osm": "way/1329588102",
    "photo": null
   },
   {
@@ -17803,6 +19666,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Chafé",
+   "lat": 41.6488661,
+   "lon": -8.7822929,
+   "municipality": "Viana do Castelo",
+   "district": "Viana do Castelo",
+   "osm": "way/115711829",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Darque",
    "lat": 41.684049,
    "lon": -8.7946526,
@@ -17848,12 +19720,30 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Portela Susã",
+   "lat": 41.6716473,
+   "lon": -8.6999879,
+   "municipality": "Viana do Castelo",
+   "district": "Viana do Castelo",
+   "osm": "way/543199596",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Santiago",
    "lat": 41.6258451,
    "lon": -8.7886477,
    "municipality": "Viana do Castelo",
    "district": "Viana do Castelo",
    "osm": "way/328186329",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Vila Fria",
+   "lat": 41.6601037,
+   "lon": -8.7601521,
+   "municipality": "Viana do Castelo",
+   "district": "Viana do Castelo",
+   "osm": "way/1309117584",
    "photo": null
   },
   {
@@ -17881,6 +19771,15 @@
    "municipality": "Viana do Castelo",
    "district": "Viana do Castelo",
    "osm": "way/1011688333",
+   "photo": null
+  },
+  {
+   "name": "Cemitério Municipal de Vila Nova de Cerveira",
+   "lat": 41.949877,
+   "lon": -8.741818,
+   "municipality": "Vila Nova de Cerveira",
+   "district": "Viana do Castelo",
+   "osm": "way/131049345",
    "photo": null
   },
   {
@@ -18208,6 +20107,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Atilhó",
+   "lat": 41.7064534,
+   "lon": -7.7916155,
+   "municipality": "Boticas",
+   "district": "Vila Real",
+   "osm": "way/446495984",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Beça",
    "lat": 41.6912988,
    "lon": -7.7007372,
@@ -18232,6 +20140,15 @@
    "municipality": "Boticas",
    "district": "Vila Real",
    "osm": "way/183974191",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Carvalhelhos",
+   "lat": 41.6907274,
+   "lon": -7.7250141,
+   "municipality": "Boticas",
+   "district": "Vila Real",
+   "osm": "way/1123323589",
    "photo": null
   },
   {
@@ -18316,12 +20233,30 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Serriãos",
+   "lat": 41.6783992,
+   "lon": -7.6892592,
+   "municipality": "Boticas",
+   "district": "Vila Real",
+   "osm": "way/906522436",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Vilar",
    "lat": 41.6667732,
    "lon": -7.7352003,
    "municipality": "Boticas",
    "district": "Vila Real",
    "osm": "way/385702456",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Vilarinho Seco",
+   "lat": 41.6846494,
+   "lon": -7.8134052,
+   "municipality": "Boticas",
+   "district": "Vila Real",
+   "osm": "way/367644039",
    "photo": null
   },
   {
@@ -18451,12 +20386,39 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Arcossó",
+   "lat": 41.649964,
+   "lon": -7.5955601,
+   "municipality": "Chaves",
+   "district": "Vila Real",
+   "osm": "way/380567771",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Bustelo",
+   "lat": 41.7912746,
+   "lon": -7.4882106,
+   "municipality": "Chaves",
+   "district": "Vila Real",
+   "osm": "way/378958625",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Bóbeda",
    "lat": 41.7008019,
    "lon": -7.5178215,
    "municipality": "Chaves",
    "district": "Vila Real",
    "osm": "way/382329742",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Calvão",
+   "lat": 41.7879398,
+   "lon": -7.5420489,
+   "municipality": "Chaves",
+   "district": "Vila Real",
+   "osm": "way/1112303914",
    "photo": null
   },
   {
@@ -18475,6 +20437,15 @@
    "municipality": "Chaves",
    "district": "Vila Real",
    "osm": "way/377203983",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Castelões",
+   "lat": 41.8059157,
+   "lon": -7.555528,
+   "municipality": "Chaves",
+   "district": "Vila Real",
+   "osm": "way/1486917632",
    "photo": null
   },
   {
@@ -18568,6 +20539,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Mairos",
+   "lat": 41.824591,
+   "lon": -7.3406991,
+   "municipality": "Chaves",
+   "district": "Vila Real",
+   "osm": "way/377463455",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Matosinhos",
    "lat": 41.6193305,
    "lon": -7.4896662,
@@ -18595,6 +20575,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Moure",
+   "lat": 41.6952062,
+   "lon": -7.532647,
+   "municipality": "Chaves",
+   "district": "Vila Real",
+   "osm": "way/1050597686",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Nogueira da Montanha",
    "lat": 41.6614378,
    "lon": -7.4307781,
@@ -18610,6 +20599,15 @@
    "municipality": "Chaves",
    "district": "Vila Real",
    "osm": "way/365880353",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Oucidres",
+   "lat": 41.7421683,
+   "lon": -7.3383075,
+   "municipality": "Chaves",
+   "district": "Vila Real",
+   "osm": "way/224697258",
    "photo": null
   },
   {
@@ -18631,6 +20629,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Outeiro Seco",
+   "lat": 41.7686394,
+   "lon": -7.4498473,
+   "municipality": "Chaves",
+   "district": "Vila Real",
+   "osm": "way/511134663",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Parada",
    "lat": 41.7817665,
    "lon": -7.2167939,
@@ -18649,12 +20656,30 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Pastoria",
+   "lat": 41.74005,
+   "lon": -7.553523,
+   "municipality": "Chaves",
+   "district": "Vila Real",
+   "osm": "way/389019566",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Polide",
    "lat": 41.7744109,
    "lon": -7.2383903,
    "municipality": "Chaves",
    "district": "Vila Real",
    "osm": "way/1122950184",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Redial",
+   "lat": 41.6782004,
+   "lon": -7.5322661,
+   "municipality": "Chaves",
+   "district": "Vila Real",
+   "osm": "way/381997804",
    "photo": null
   },
   {
@@ -18703,6 +20728,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Santo António de Monforte",
+   "lat": 41.7988165,
+   "lon": -7.3918969,
+   "municipality": "Chaves",
+   "district": "Vila Real",
+   "osm": "way/378830606",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Santo Estêvão",
    "lat": 41.7593794,
    "lon": -7.4176952,
@@ -18748,6 +20782,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de São Julião de Montenegro",
+   "lat": 41.7181152,
+   "lon": -7.3961364,
+   "municipality": "Chaves",
+   "district": "Vila Real",
+   "osm": "way/366272938",
+   "photo": null
+  },
+  {
    "name": "Cemitério de São Lourenço",
    "lat": 41.7219453,
    "lon": -7.4178692,
@@ -18775,12 +20818,30 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Travancas",
+   "lat": 41.8277532,
+   "lon": -7.3096281,
+   "municipality": "Chaves",
+   "district": "Vila Real",
+   "osm": "way/931182734",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Tresmundes",
    "lat": 41.7091081,
    "lon": -7.4220014,
    "municipality": "Chaves",
    "district": "Vila Real",
    "osm": "way/1122925109",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Tronco",
+   "lat": 41.7744577,
+   "lon": -7.299015,
+   "municipality": "Chaves",
+   "district": "Vila Real",
+   "osm": "way/158623801",
    "photo": null
   },
   {
@@ -18856,6 +20917,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Vilar de Nantes",
+   "lat": 41.7098029,
+   "lon": -7.4484285,
+   "municipality": "Chaves",
+   "district": "Vila Real",
+   "osm": "way/914166795",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Vilarelho da Raia",
    "lat": 41.8407504,
    "lon": -7.4540675,
@@ -18892,12 +20962,30 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Vilela Seca",
+   "lat": 41.8287723,
+   "lon": -7.4712154,
+   "municipality": "Chaves",
+   "district": "Vila Real",
+   "osm": "way/901669173",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Vilela do Tâmega",
    "lat": 41.682666,
    "lon": -7.5447054,
    "municipality": "Chaves",
    "district": "Vila Real",
    "osm": "way/382336469",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Águas Frias",
+   "lat": 41.7719364,
+   "lon": -7.3495245,
+   "municipality": "Chaves",
+   "district": "Vila Real",
+   "osm": "way/377832202",
    "photo": null
   },
   {
@@ -19261,6 +21349,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Gralhós",
+   "lat": 41.783411,
+   "lon": -7.7401151,
+   "municipality": "Montalegre",
+   "district": "Vila Real",
+   "osm": "way/317226749",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Lamas",
    "lat": 41.7527142,
    "lon": -7.9139881,
@@ -19270,12 +21367,30 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Loivos",
+   "lat": 41.7744432,
+   "lon": -7.934719,
+   "municipality": "Montalegre",
+   "district": "Vila Real",
+   "osm": "way/377684633",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Meixedo",
    "lat": 41.8355691,
    "lon": -7.7442544,
    "municipality": "Montalegre",
    "district": "Vila Real",
    "osm": "way/99168073",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Meixide",
+   "lat": 41.8154282,
+   "lon": -7.5970396,
+   "municipality": "Montalegre",
+   "district": "Vila Real",
+   "osm": "way/379678480",
    "photo": null
   },
   {
@@ -19312,6 +21427,15 @@
    "municipality": "Montalegre",
    "district": "Vila Real",
    "osm": "way/805871865",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Ormeche",
+   "lat": 41.7039396,
+   "lon": -7.9153864,
+   "municipality": "Montalegre",
+   "district": "Vila Real",
+   "osm": "way/377684636",
    "photo": null
   },
   {
@@ -19360,6 +21484,24 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Pedrário",
+   "lat": 41.8093344,
+   "lon": -7.6448208,
+   "municipality": "Montalegre",
+   "district": "Vila Real",
+   "osm": "way/99174065",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Penedones",
+   "lat": 41.7633075,
+   "lon": -7.8071715,
+   "municipality": "Montalegre",
+   "district": "Vila Real",
+   "osm": "way/388246382",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Pitões das Júnias",
    "lat": 41.838002,
    "lon": -7.946547,
@@ -19375,6 +21517,15 @@
    "municipality": "Montalegre",
    "district": "Vila Real",
    "osm": "way/377684631",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Ponteira",
+   "lat": 41.7420136,
+   "lon": -7.9630377,
+   "municipality": "Montalegre",
+   "district": "Vila Real",
+   "osm": "way/377684617",
    "photo": null
   },
   {
@@ -19405,6 +21556,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Santo André",
+   "lat": 41.8663976,
+   "lon": -7.6650795,
+   "municipality": "Montalegre",
+   "district": "Vila Real",
+   "osm": "way/435188205",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Sarraquinhos",
    "lat": 41.797428,
    "lon": -7.6624922,
@@ -19420,6 +21580,15 @@
    "municipality": "Montalegre",
    "district": "Vila Real",
    "osm": "way/377684610",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Sirvozelo",
+   "lat": 41.7694178,
+   "lon": -7.9668985,
+   "municipality": "Montalegre",
+   "district": "Vila Real",
+   "osm": "way/358671069",
    "photo": null
   },
   {
@@ -19483,6 +21652,15 @@
    "municipality": "Montalegre",
    "district": "Vila Real",
    "osm": "way/387726229",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Vila da Ponte",
+   "lat": 41.7207971,
+   "lon": -7.8966029,
+   "municipality": "Montalegre",
+   "district": "Vila Real",
+   "osm": "way/377684637",
    "photo": null
   },
   {
@@ -21844,6 +24022,24 @@
    "photo": null
   },
   {
+   "name": "Cemitério de São Cristóvão de Nogueira",
+   "lat": 41.074692,
+   "lon": -8.1277831,
+   "municipality": "Cinfães",
+   "district": "Viseu",
+   "osm": "way/219682466",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Tarouquela",
+   "lat": 41.0700041,
+   "lon": -8.1870265,
+   "municipality": "Cinfães",
+   "district": "Viseu",
+   "osm": "way/878880502",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Travanca",
    "lat": 41.0415163,
    "lon": -8.2237827,
@@ -22096,6 +24292,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Fornos",
+   "lat": 40.9928541,
+   "lon": -7.5929971,
+   "municipality": "Moimenta da Beira",
+   "district": "Viseu",
+   "osm": "way/338613911",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Leomil",
    "lat": 40.9826933,
    "lon": -7.655165,
@@ -22204,6 +24409,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Senhorim",
+   "lat": 40.5379932,
+   "lon": -7.8184639,
+   "municipality": "Nelas",
+   "district": "Viseu",
+   "osm": "way/375159461",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Pinheiro de Lafões",
    "lat": 40.725978,
    "lon": -8.2144466,
@@ -22219,6 +24433,15 @@
    "municipality": "Oliveira de Frades",
    "district": "Viseu",
    "osm": "way/297227852",
+   "photo": null
+  },
+  {
+   "name": "Cemitério Municipal de Penalva do Castelo",
+   "lat": 40.6809034,
+   "lon": -7.6968504,
+   "municipality": "Penalva do Castelo",
+   "district": "Viseu",
+   "osm": "way/322034746",
    "photo": null
   },
   {
@@ -22582,6 +24805,15 @@
    "photo": null
   },
   {
+   "name": "Cemitério Municipal de Tabuaço",
+   "lat": 41.1176314,
+   "lon": -7.5694558,
+   "municipality": "Tabuaço",
+   "district": "Viseu",
+   "osm": "way/1146473793",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Barcos",
    "lat": 41.1191495,
    "lon": -7.6032048,
@@ -22660,6 +24892,24 @@
    "municipality": "Tarouca",
    "district": "Viseu",
    "osm": "way/543197876",
+   "photo": null
+  },
+  {
+   "name": "Cemitério Municipal de Tondela",
+   "lat": 40.5103266,
+   "lon": -8.082989,
+   "municipality": "Tondela",
+   "district": "Viseu",
+   "osm": "way/416581543",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Canas de Santa Maria",
+   "lat": 40.5554025,
+   "lon": -8.0365933,
+   "municipality": "Tondela",
+   "district": "Viseu",
+   "osm": "way/383962251",
    "photo": null
   },
   {
@@ -22807,12 +25057,30 @@
    "photo": null
   },
   {
+   "name": "Cemitério de Couto de Cima",
+   "lat": 40.6735358,
+   "lon": -8.0034668,
+   "municipality": "Viseu",
+   "district": "Viseu",
+   "osm": "way/289995917",
+   "photo": null
+  },
+  {
    "name": "Cemitério de Farminhão",
    "lat": 40.6105412,
    "lon": -8.0125698,
    "municipality": "Viseu",
    "district": "Viseu",
    "osm": "way/145747275",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Faíl",
+   "lat": 40.6039611,
+   "lon": -7.9841951,
+   "municipality": "Viseu",
+   "district": "Viseu",
+   "osm": "way/1396264895",
    "photo": null
   },
   {
@@ -22831,6 +25099,15 @@
    "municipality": "Viseu",
    "district": "Viseu",
    "osm": "way/618096430",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Oliveira de Barreiros",
+   "lat": 40.5988235,
+   "lon": -7.9302449,
+   "municipality": "Viseu",
+   "district": "Viseu",
+   "osm": "way/344706765",
    "photo": null
   },
   {
@@ -23005,6 +25282,33 @@
    "photo": null
   },
   {
+   "name": "Cemitério Municipal de Estremoz",
+   "lat": 38.8364304,
+   "lon": -7.5766883,
+   "municipality": "Estremoz",
+   "district": "Évora",
+   "osm": "way/150126451",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Arcos",
+   "lat": 38.8307264,
+   "lon": -7.5056083,
+   "municipality": "Estremoz",
+   "district": "Évora",
+   "osm": "way/161749469",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de São Bento do Cortiço",
+   "lat": 38.9308346,
+   "lon": -7.5741258,
+   "municipality": "Estremoz",
+   "district": "Évora",
+   "osm": "way/101163549",
+   "photo": null
+  },
+  {
    "name": "Cemitério da Courela da Pedreira",
    "lat": 38.6494642,
    "lon": -8.2015789,
@@ -23020,6 +25324,15 @@
    "municipality": "Montemor-o-Novo",
    "district": "Évora",
    "osm": "way/208493877",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Lavre",
+   "lat": 38.7735705,
+   "lon": -8.3720854,
+   "municipality": "Montemor-o-Novo",
+   "district": "Évora",
+   "osm": "way/607886944",
    "photo": null
   },
   {
@@ -23047,6 +25360,15 @@
    "municipality": "Mora",
    "district": "Évora",
    "osm": "way/108228278",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Pavia",
+   "lat": 38.8967478,
+   "lon": -8.0155239,
+   "municipality": "Mora",
+   "district": "Évora",
+   "osm": "way/162549629",
    "photo": null
   },
   {
@@ -23164,6 +25486,15 @@
    "municipality": "Évora",
    "district": "Évora",
    "osm": "way/161749476",
+   "photo": null
+  },
+  {
+   "name": "Cemitério de Nossa Senhora da Boa Fé",
+   "lat": 38.5523367,
+   "lon": -8.090205,
+   "municipality": "Évora",
+   "district": "Évora",
+   "osm": "way/253359687",
    "photo": null
   },
   {
