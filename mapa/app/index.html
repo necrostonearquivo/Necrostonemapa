@@ -284,7 +284,7 @@ function showMapPhoto(c){
 }
 map.on('move',positionMapPhoto);map.on('resize',positionMapPhoto);
 
-// Camada nacional: cemitérios marcados (confirmados + candidatos fortes por confirmar), pontos pesquisáveis.
+// Camada nacional: cemitérios marcados, todos confirmados com fonte, pontos pesquisáveis.
 let nationalNamed=[],nationalPromise=null;
 function nationalItem(r){return {name:r.name,cemetery:true,national:true,municipality:r.municipality,district:r.district,photo:r.photo,osm:r.osm,confirmation:r.confirmation||'confirmado',visit360Url:visit360Links[norm(r.name)]||null,feature:{type:'Feature',properties:{},geometry:{type:'Point',coordinates:[r.lon,r.lat]}}}}
 async function loadNational(){
@@ -292,7 +292,7 @@ async function loadNational(){
  nationalPromise=json('../../data/cemiterios-nomeados.json').then(d=>{
   nationalNamed=(d.items||[]).map(nationalItem);
   const st=document.querySelector('#national-status');
-  if(st){const pc=nationalNamed.filter(x=>x.confirmation==='por_confirmar').length;st.textContent=nationalNamed.length.toLocaleString('pt-PT')+' cemitérios marcados no mapa ('+(nationalNamed.length-pc).toLocaleString('pt-PT')+' confirmados, '+pc.toLocaleString('pt-PT')+' com nome por confirmar). Pesquisa por nome, concelho ou distrito.'}
+  if(st){const pc=nationalNamed.filter(x=>x.confirmation==='por_confirmar').length;st.textContent=nationalNamed.length.toLocaleString('pt-PT')+' cemitérios confirmados marcados no mapa. Pesquisa por nome, concelho ou distrito.'}
   drawNational();renderNationalResults();return nationalNamed;
  }).catch(e=>{nationalPromise=null;const st=document.querySelector('#national-status');if(st)st.textContent='Não foi possível carregar os cemitérios com nome.';throw e});
  return nationalPromise;
